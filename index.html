@@ -320,8 +320,10 @@
 
         <div class="grid-3">
           <div class="field">
-            <label for="apiKeyInput">🔑 مفتاح Gemini API:</label>
+            <label for="apiKeyInput">🔑 مفتاح Gemini API المشترك (للإدارة فقط):</label>
             <input type="password" id="apiKeyInput" placeholder="حط الـ API Key هنا..." readonly />
+            <small style="color:var(--text-muted);">باقي المستخدمين مش محتاجين يدخلوا المفتاح؛ هيتخدم من الخادم.</small>
+            <div id="apiKeyStatus" class="status hidden" role="status"></div>
           </div>
           <div class="field">
             <label for="modelSelect">🤖 موديل الذكاء الاصطناعي:</label>
@@ -515,8 +517,10 @@
             <input type="text" id="companyNameInput" placeholder="مثال: مركز اتصالات مطعم نجف" />
           </div>
           <div class="field">
-            <label for="settingsApiKeyInput">🔑 مفتاح Gemini API الافتراضي:</label>
+            <label for="settingsApiKeyInput">🔑 مفتاح Gemini API المشترك (للإدارة فقط):</label>
             <input type="password" id="settingsApiKeyInput" placeholder="AIza..." readonly />
+            <small style="color:var(--text-muted);">يتطلب كلمة مرور الإدارة، ويُحفظ على Firebase بدل متصفح كل مستخدم.</small>
+            <div id="settingsApiKeyStatus" class="status hidden" role="status"></div>
           </div>
         </div>
         <button type="button" class="btn btn-primary" id="saveSettingsBtn">💾 حفظ الإعدادات</button>
@@ -637,6 +641,7 @@
     const FALLBACK_MODELS = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
     const REQUEST_TIMEOUT_MS = 60000;
     const DB_KEY = "elshamaa_qa_db_v2";
+    const GEMINI_FUNCTION_BASE = "https://us-central1-wahta-5ab2e.cloudfunctions.net";
 
     function safeStorageGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
     function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val); } catch (e) {} }
@@ -1168,17 +1173,12 @@
     }
 
     async function analyzeCurrentAudio() {
-      const apiKey = apiKeyInput.value.trim();
       const sheet = getCurrentSheet();
       if (!sheet) return showStatus("أضف موظفاً أولاً.", "error");
-      if (!apiKey) return showStatus("من فضلك حط مفتاح Gemini API الأول.", "error");
       if (!state.selectedFile) return showStatus("من فضلك اختار ملف المكالمة.", "error");
 
       const sizeMB = state.selectedFile.size / (1024 * 1024);
       if (sizeMB > 18) return showStatus(`حجم الملف (${sizeMB.toFixed(1)} ميجا) كبير على الرفع المباشر، يفضل أقل من 18 ميجا.`, "error");
-
-      db.settings.apiKey = apiKey;
-      saveDB();
 
       state.userCancelled = false;
       analyzeBtn.disabled = true;
@@ -1192,7 +1192,7 @@
 
         const chosenMode = modelSelect.value;
         const modelsToTry = chosenMode === "auto" ? [...FALLBACK_MODELS] : [chosenMode, ...FALLBACK_MODELS.filter(m => m !== chosenMode)];
-        const { evaluation, modelUsed } = await callGeminiWithFallback(apiKey, modelsToTry, prompt, mimeType, base64Audio);
+        const { evaluation, modelUsed } = await callGeminiWithFallback(modelsToTry, prompt, mimeType, base64Audio);
 
         stopTimer();
 
@@ -1253,7 +1253,7 @@
       }
     }
 
-    async function callGeminiWithFallback(apiKey, modelsList, prompt, mimeType, base64Audio) {
+    async function callGeminiWithFallback(modelsList, prompt, mimeType, base64Audio) {
       let lastError = "";
       for (let i = 0; i < modelsList.length; i++) {
         if (state.userCancelled) throw new Error("تم الإيقاف");
@@ -1265,17 +1265,11 @@
         const timeoutId = setTimeout(() => { timedOut = true; state.activeController.abort(); }, REQUEST_TIMEOUT_MS);
 
         try {
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-          const response = await fetch(endpoint, {
+          const response = await fetch(`${GEMINI_FUNCTION_BASE}/analyzeCall`, {
             method: "POST",
             signal: state.activeController.signal,
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ role: "user", parts: [{ text: prompt }, { inlineData: { mimeType, data: base64Audio } }] }],
-              generationConfig: {
-                responseMimeType: "application/json"
-              }
-            })
+            body: JSON.stringify({ model, prompt, mimeType, base64Audio })
           });
           clearTimeout(timeoutId);
           const data = await response.json();
@@ -1283,7 +1277,16 @@
           if (!response.ok) {
             const msg = data.error?.message || `HTTP ${response.status}`;
             lastError = `${model}: ${msg}`;
-            if (response.status === 400 && /API key/i.test(msg)) throw new Error("مفتاح الـ API مش صحيح، اتأكد منه.");
+            if (response.status === 503 && /لم يحفظ المدير مفتاح Gemini/.test(msg)) {
+              const error = new Error("الإدارة لم تحفظ مفتاح Gemini المشترك على الخادم بعد.");
+              error.retryable = false;
+              throw error;
+            }
+            if (response.status === 429) {
+              const error = new Error(msg);
+              error.retryable = false;
+              throw error;
+            }
             if (i < modelsList.length - 1) {
               stopTimer();
               showStatus(`(${model}) غير متاح أو عليه ضغط: ${msg} — بنحول للموديل البديل...`, "loading", true);
@@ -1303,6 +1306,7 @@
           clearTimeout(timeoutId);
           stopTimer();
           if (state.userCancelled) throw new Error("تم الإيقاف");
+          if (err.retryable === false) throw err;
           lastError = timedOut ? `الموديل (${model}) اتأخر أكتر من 60 ثانية` : err.message;
           if (i < modelsList.length - 1) {
             showStatus(`${lastError} — بنجرب الموديل البديل أوتوماتيك...`, "loading", true);
@@ -1646,7 +1650,6 @@
     function bindEvents() {
       document.querySelectorAll(".nav-tab").forEach(tab => tab.addEventListener("click", () => switchTab(tab.dataset.tab)));
 
-      apiKeyInput.addEventListener("input", () => { db.settings.apiKey = apiKeyInput.value.trim(); saveDB(); });
       sheetEmpSelect.addEventListener("change", (e) => { state.activeEmpId = e.target.value; state.activeSlotIdx = 0; renderActiveSheet(); });
       sheetMonthInput.addEventListener("change", (e) => { state.activeMonth = e.target.value || currentMonthStr; state.activeSlotIdx = 0; renderActiveSheet(); });
       sheetWeekSelect.addEventListener("change", (e) => { state.activeWeek = e.target.value; state.activeSlotIdx = 0; renderActiveSheet(); });
@@ -1752,8 +1755,6 @@
 
       document.getElementById("saveSettingsBtn").addEventListener("click", () => {
         db.settings.companyName = document.getElementById("companyNameInput").value.trim() || "ELSHAMAA QA AI";
-        const k = document.getElementById("settingsApiKeyInput").value.trim();
-        if (k) { db.settings.apiKey = k; apiKeyInput.value = k; }
         saveDB();
         document.getElementById("headerBrandTitle").textContent = db.settings.companyName;
         alert("تم حفظ الإعدادات بنجاح!");
@@ -1860,7 +1861,6 @@
     function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
     function initializeAdminKeyGate() {
-      const verifierStorageKey = "elshamaa_admin_key_gate_v1";
       const passwordModal = document.getElementById("adminPasswordModal");
       const passwordForm = document.getElementById("adminPasswordForm");
       const passwordInput = document.getElementById("adminPasswordInput");
@@ -1870,47 +1870,41 @@
       const confirmButton = document.getElementById("confirmAdminPasswordBtn");
       const keyInputs = [apiKeyInput, document.getElementById("settingsApiKeyInput")];
       let pendingKeyInput = null;
-
-      function readVerifier() {
-        const stored = window.localStorage.getItem(verifierStorageKey);
-        if (!stored) return null;
-        const verifier = JSON.parse(stored);
-        if (!verifier || typeof verifier.salt !== "string" || typeof verifier.hash !== "string") {
-          throw new Error("بيانات كلمة مرور الإدارة غير صالحة؛ امسح إعداد كلمة المرور وأعد ضبطها.");
-        }
-        return verifier;
-      }
-
-      function toBase64(bytes) {
-        return btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(""));
-      }
-
-      function fromBase64(value) {
-        return Uint8Array.from(atob(value), character => character.charCodeAt(0));
-      }
-
-      async function derivePasswordHash(password, salt) {
-        if (!window.crypto || !window.crypto.subtle) {
-          throw new Error("يلزم فتح الصفحة عبر localhost أو HTTPS لإعداد كلمة المرور.");
-        }
-        const key = await window.crypto.subtle.importKey(
-          "raw",
-          new TextEncoder().encode(password),
-          "PBKDF2",
-          false,
-          ["deriveBits"]
-        );
-        const bits = await window.crypto.subtle.deriveBits(
-          { name: "PBKDF2", salt, iterations: 210000, hash: "SHA-256" },
-          key,
-          256
-        );
-        return toBase64(new Uint8Array(bits));
-      }
+      let adminPassword = "";
+      let skipBlurSaveFor = null;
 
       function showPasswordError(message) {
         passwordStatus.textContent = message;
         passwordStatus.classList.remove("hidden");
+      }
+
+      async function postFunction(name, body) {
+        let response;
+        try {
+          response = await fetch(`${GEMINI_FUNCTION_BASE}/${name}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          });
+        } catch (error) {
+          throw new Error("تعذر الاتصال بخادم Firebase Functions. تأكد من نشره واتصال الإنترنت.");
+        }
+
+        let result;
+        try {
+          result = await response.json();
+        } catch (error) {
+          throw new Error(`رد الخادم غير صالح (HTTP ${response.status}).`);
+        }
+        if (!response.ok) throw new Error(result.error?.message || `فشل الطلب (HTTP ${response.status}).`);
+        return result;
+      }
+
+      function setKeyStatus(input, message, type) {
+        const statusId = input.id === "apiKeyInput" ? "apiKeyStatus" : "settingsApiKeyStatus";
+        const status = document.getElementById(statusId);
+        status.textContent = message;
+        status.className = `status ${type}`;
       }
 
       function closePasswordModal() {
@@ -1932,29 +1926,62 @@
       function requestKeyEdit(input) {
         if (!input.readOnly || !passwordModal.classList.contains("hidden")) return;
         pendingKeyInput = input;
+        skipBlurSaveFor = input;
         input.blur();
-        let verifier;
-        try {
-          verifier = readVerifier();
-        } catch (error) {
-          passwordModal.classList.remove("hidden");
-          showPasswordError(error.message);
-          return;
-        }
-        passwordTitle.textContent = verifier ? "تأكيد كلمة مرور الإدارة" : "إعداد كلمة مرور الإدارة";
-        passwordDescription.textContent = verifier
-          ? "اكتب كلمة مرور الإدارة للسماح بتعديل مفتاح Gemini."
-          : "أنشئ كلمة مرور من 8 أحرف على الأقل لحماية تعديل مفتاح Gemini.";
-        passwordInput.autocomplete = verifier ? "current-password" : "new-password";
-        confirmButton.textContent = verifier ? "فتح تعديل المفتاح" : "حفظ كلمة المرور";
+        passwordTitle.textContent = "تأكيد كلمة مرور الإدارة";
+        passwordDescription.textContent = "اكتب كلمة مرور الإدارة للسماح بتعديل مفتاح Gemini المشترك.";
+        passwordInput.autocomplete = "current-password";
+        confirmButton.textContent = "فتح تعديل المفتاح";
         passwordModal.classList.remove("hidden");
         passwordInput.focus();
+      }
+
+      async function saveSharedGeminiKey(input) {
+        const apiKey = input.value.trim();
+        if (!apiKey) return;
+        if (!adminPassword) {
+          setKeyStatus(input, "يلزم التحقق من كلمة مرور الإدارة قبل حفظ المفتاح.", "error");
+          return;
+        }
+
+        setKeyStatus(input, "جاري حفظ المفتاح المشترك على الخادم...", "loading");
+        try {
+          await postFunction("saveGeminiKey", { password: adminPassword, apiKey });
+          delete db.settings.apiKey;
+          saveDB();
+          let oldLocalKeyRemoved = true;
+          try {
+            window.localStorage.removeItem("elshamaa_gemini_key");
+          } catch (error) {
+            console.error("Could not remove the old local Gemini key:", error);
+            oldLocalKeyRemoved = false;
+          }
+          keyInputs.forEach(keyInput => { keyInput.value = ""; });
+          adminPassword = "";
+          setKeyStatus(
+            input,
+            oldLocalKeyRemoved
+              ? "تم حفظ المفتاح المشترك على الخادم؛ يقدر الفريق يستخدمه من الرابط."
+              : "تم حفظ المفتاح على الخادم، لكن تعذر حذف النسخة القديمة من هذا المتصفح.",
+            oldLocalKeyRemoved ? "success" : "error"
+          );
+        } catch (error) {
+          setKeyStatus(input, error.message, "error");
+          if (/كلمة مرور الإدارة غير صحيحة/.test(error.message)) adminPassword = "";
+        }
       }
 
       keyInputs.forEach(input => {
         input.readOnly = true;
         input.addEventListener("focus", () => requestKeyEdit(input));
-        input.addEventListener("blur", () => { input.readOnly = true; });
+        input.addEventListener("blur", () => {
+          input.readOnly = true;
+          if (skipBlurSaveFor === input) {
+            skipBlurSaveFor = null;
+            return;
+          }
+          saveSharedGeminiKey(input);
+        });
       });
 
       passwordForm.addEventListener("submit", async event => {
@@ -1963,21 +1990,8 @@
         confirmButton.disabled = true;
         try {
           const password = passwordInput.value;
-          const verifier = readVerifier();
-          if (!verifier) {
-            if (password.length < 8) throw new Error("كلمة المرور لازم تكون 8 أحرف على الأقل.");
-            const salt = window.crypto.getRandomValues(new Uint8Array(16));
-            const hash = await derivePasswordHash(password, salt);
-            window.localStorage.setItem(verifierStorageKey, JSON.stringify({
-              salt: toBase64(salt),
-              hash
-            }));
-            unlockPendingKeyInput();
-            return;
-          }
-
-          const hash = await derivePasswordHash(password, fromBase64(verifier.salt));
-          if (hash !== verifier.hash) throw new Error("كلمة المرور غير صحيحة.");
+          await postFunction("verifyAdminPassword", { password });
+          adminPassword = password;
           unlockPendingKeyInput();
         } catch (error) {
           showPasswordError(error.message || "تعذر التحقق من كلمة المرور.");
