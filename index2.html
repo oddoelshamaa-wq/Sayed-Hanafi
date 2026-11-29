@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELSHAMAA QA AI | شيت تقييم الجودة وملفات الموظفين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-card: rgba(17, 25, 40, 0.92);
+      --bg-input: #0f172a;
+      --border-glass: rgba(255, 255, 255, 0.1);
+      --primary: #10b981;
+      --primary-glow: rgba(16, 185, 129, 0.35);
+      --accent: #06b6d4;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 60px;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.14), transparent 35%),
+        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.12), transparent 35%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1260px; margin: 0 auto; }
+
+    .brand-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      margin-bottom: 18px; padding: 16px 22px; background: var(--bg-card);
+      border: 1px solid var(--border-glass); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    .brand-left { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px var(--primary-glow); flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0; font-size: 24px; font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #34d399, #22d3ee);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { margin: 2px 0 0; font-size: 13px; color: var(--text-muted); }
+
+    .nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .nav-tab {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-glass); color: #cbd5e1;
+      padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer;
+      transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .nav-tab:hover { border-color: rgba(16, 185, 129, 0.45); color: #fff; }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(6, 182, 212, 0.18));
+      border-color: var(--primary); color: #34d399; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+    }
+
+    .glass-card {
+      background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+    }
+
+    .card-title {
+      font-size: 16px; font-weight: 800; color: #34d399; margin: 0 0 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 12.5px; font-weight: 700; color: #cbd5e1; }
+
+    input[type="text"], input[type="password"], input[type="month"], input[type="number"], textarea, select.ui-select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+      background: var(--bg-input); color: #f8fafc; font-size: 13.5px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus, select.ui-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16,185,129,0.18); }
+
+    .btn {
+      border: none; padding: 11px 18px; border-radius: 11px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+    .btn-primary { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 6px 18px rgba(16,185,129,0.28); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(16,185,129,0.42); }
+    .btn-primary:disabled { background: #334155; color: #94a3b8; box-shadow: none; cursor: not-allowed; }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.14); }
+    .btn-excel { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+    .btn-print { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+    .btn-stop, .btn-danger { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+    .btn-warn { background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.45); color: #fbbf24; }
+
+    .call-slots-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .call-slot-btn {
+      background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+      padding: 10px 12px; color: #cbd5e1; cursor: pointer; text-align: right; transition: all 0.2s; display: flex; flex-direction: column; gap: 3px;
+    }
+    .call-slot-btn:hover { border-color: rgba(6,182,212,0.5); }
+    .call-slot-btn.active { border-color: #22d3ee; background: rgba(6,182,212,0.15); box-shadow: 0 0 0 2px rgba(6,182,212,0.2); }
+    .call-slot-btn.done { border-right: 4px solid #10b981; }
+    .call-slot-btn.killer { border-right: 4px solid #ef4444; }
+    .slot-title { font-weight: 800; font-size: 13px; color: #f8fafc; }
+    .slot-meta { font-size: 11.5px; color: var(--text-muted); }
+
+    .dropzone {
+      position: relative; border: 2px dashed rgba(52,211,153,0.35); border-radius: 14px; padding: 18px;
+      text-align: center; background: rgba(15,23,42,0.55); cursor: pointer; transition: all 0.25s ease; margin-bottom: 14px;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--primary); background: rgba(16,185,129,0.08); }
+    .dropzone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    .status {
+      margin-top: 12px; padding: 11px 14px; border-radius: 11px; font-weight: 700; font-size: 13.5px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .status.loading { background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.35); color: #fbbf24; }
+    .status.error { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.35); color: #f87171; }
+    .status.success { background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #34d399; }
+
+    .spinner {
+      width: 17px; height: 17px; border: 3px solid rgba(251,191,36,0.3); border-top-color: #fbbf24;
+      border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .sheet-banner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 14px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(16,185,129,0.1));
+      border: 1px solid rgba(16,185,129,0.28); margin-bottom: 16px;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-box { background: rgba(15,23,42,0.8); border: 1px solid var(--border-glass); border-radius: 13px; padding: 14px; text-align: center; }
+    .kpi-label { font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px; }
+    .kpi-value { font-size: 22px; font-weight: 900; color: #34d399; }
+    .progress-track { width: 100%; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.4s ease; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: right; font-size: 13px; vertical-align: middle; }
+    th { color: #94a3b8; font-weight: 800; font-size: 12px; background: rgba(15,23,42,0.65); white-space: nowrap; }
+    .th-center, .td-center { text-align: center !important; }
+
+    .section-header {
+      background: linear-gradient(90deg, rgba(16,185,129,0.22), rgba(6,182,212,0.14));
+      border: 1px solid rgba(16,185,129,0.3); color: #f8fafc; padding: 11px 16px; border-radius: 12px;
+      font-weight: 800; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 14.5px;
+    }
+    .section-score-pill { background: rgba(15,23,42,0.88); padding: 4px 12px; border-radius: 999px; color: #34d399; font-size: 13px; }
+    .badge-critical {
+      background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.5); color: #fca5a5;
+      font-size: 10.5px; padding: 1px 6px; border-radius: 5px; margin-right: 5px; font-weight: 800; display: inline-block;
+    }
+
+    .cell-select {
+      padding: 5px 6px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 800; font-size: 12.5px; cursor: pointer; outline: none; text-align: center; min-width: 56px;
+    }
+    .cell-select.pass { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.45); color: #34d399; }
+    .cell-select.fail { background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.5); color: #f87171; }
+    .cell-select.empty { background: rgba(15,23,42,0.7); border-color: rgba(255,255,255,0.1); color: #64748b; }
+    .cell-select option { background: #0f172a; color: #f8fafc; }
+
+    .call-col-badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; }
+    .c-1 { background: #dc2626; }
+    .c-2 { background: #16a34a; }
+    .c-3 { background: #7c2d12; }
+    .c-4 { background: #d97706; }
+    .c-5 { background: #2563eb; }
+    .c-6 { background: #0d9488; }
+
+    .sec-notes-box {
+      margin-top: 14px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    .sec-notes-title {
+      display: inline-block; background: #0d9488; color: #fff; font-size: 12.5px; font-weight: 800;
+      padding: 3px 14px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .sec-note-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center; padding: 4px 0; }
+    .sec-note-label { font-size: 12.5px; font-weight: 800; }
+    .lbl-c1 { color: #f87171; }
+    .lbl-c2 { color: #4ade80; }
+    .lbl-c3 { color: #fb923c; }
+    .lbl-c4 { color: #fbbf24; }
+    .lbl-c5 { color: #60a5fa; }
+    .lbl-c6 { color: #2dd4bf; }
+
+    .sec-note-input {
+      width: 100%; background: transparent !important; border: none !important;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.45) !important; border-radius: 0 !important;
+      padding: 5px 4px !important; color: #e2e8f0 !important; font-size: 12.5px !important;
+    }
+    .sec-note-input:focus { box-shadow: none !important; border-bottom-color: #34d399 !important; }
+
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; }
+    .note-card { background: rgba(15,23,42,0.72); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; }
+    .note-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; font-size: 13.5px; }
+    .reason-list { max-height: 210px; overflow-y: auto; font-size: 12px; line-height: 1.6; color: #cbd5e1; padding-left: 4px; }
+    .reason-item { padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.07); }
+
+    .transcript-box {
+      background: rgba(2,6,23,0.75); border: 1px solid rgba(52,211,153,0.25); border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 8px; font-size: 12px; line-height: 1.7; color: #e2e8f0;
+      max-height: 160px; overflow-y: auto; white-space: pre-line;
+    }
+    details summary { cursor: pointer; color: #34d399; font-weight: 700; font-size: 12px; margin-bottom: 6px; user-select: none; }
+
+    .emp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .emp-card { background: rgba(15,23,42,0.8); border: 1px solid var(--border-glass); border-radius: 14px; padding: 16px; cursor: pointer; transition: all 0.2s; }
+    .emp-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16,185,129,0.15); }
+    .emp-card-name { font-size: 17px; font-weight: 900; color: #f8fafc; margin-bottom: 4px; }
+    .emp-card-meta { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .pill-green { background: rgba(16,185,129,0.18); color: #34d399; }
+    .pill-red { background: rgba(239,68,68,0.18); color: #f87171; }
+    .pill-cyan { background: rgba(6,182,212,0.18); color: #22d3ee; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .modal-box { background: #111827; border: 1px solid rgba(255,255,255,0.15); border-radius: 18px; padding: 22px; width: 100%; max-width: 480px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+    .admin-password-status { margin-top: 10px; color: #f87171; font-size: 13px; font-weight: 700; }
+
+    .audio-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-glass); }
+    .audio-bar audio { flex: 1; min-width: 220px; height: 38px; }
+    .hidden { display: none !important; }
+    .print-only-header, .print-only-sign { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .no-print, .nav-tabs, .brand-header { display: none !important; }
+      .print-only-header { display: block !important; }
+      .print-only-sign { display: flex !important; justify-content: space-between; margin-top: 20px; border-top: 2px solid #000; padding-top: 14px; }
+      .glass-card, .kpi-box, .note-card, .sheet-banner, .sec-notes-box {
+        background: #fff !important; color: #000 !important; border: 1px solid #333 !important; box-shadow: none !important; page-break-inside: avoid;
+      }
+      .section-header { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #000 !important; }
+      .section-score-pill, .kpi-value, .kpi-label, th, td, .reason-list, .sec-note-input { color: #000 !important; }
+      th { background: #f1f5f9 !important; border: 1px solid #999 !important; }
+      td { border: 1px solid #ccc !important; }
+      .cell-select { border: none !important; background: transparent !important; color: #000 !important; appearance: none; -webkit-appearance: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brand-header no-print">
+      <div class="brand-left">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title" id="headerBrandTitle">ELSHAMAA QA AI</h1>
+          <p class="brand-sub">شيت تقييم الجودة (6 مكالمات + ملاحظات كل قسم) وأرشيف ملفات الموظفين</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <span class="pill pill-green" id="totalEmployeesBadge">👥 0 موظف</span>
+        <span class="pill pill-cyan" id="totalSheetsBadge">📋 0 شيت محفوظ</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs no-print">
+      <button type="button" class="nav-tab active" data-tab="tabSheet">📝 شيت التقييم الحالي (AI + 6 مكالمات)</button>
+      <button type="button" class="nav-tab" data-tab="tabEmployees">👥 ملفات الموظفين والشهور القديمة</button>
+      <button type="button" class="nav-tab" data-tab="tabSettings">⚙️ الإعدادات والنسخ الاحتياطي</button>
+    </nav>
+
+    <!-- TAB 1: ACTIVE SHEET -->
+    <div id="tabSheet">
+      <section class="glass-card no-print">
+        <div class="card-title">
+          <span>🎯 تحديد الموظف والفترة والمكالمة للتقييم</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="quickAddEmpBtn">➕ إضافة موظف جديد</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="field">
+            <label for="sheetEmpSelect">👤 الموظف:</label>
+            <select id="sheetEmpSelect" class="ui-select"></select>
+          </div>
+          <div class="field">
+            <label for="sheetMonthInput">📅 الشهر:</label>
+            <input type="month" id="sheetMonthInput" />
+          </div>
+          <div class="field">
+            <label for="sheetWeekSelect">🗓️ الأسبوع:</label>
+            <select id="sheetWeekSelect" class="ui-select">
+              <option value="الأسبوع الأول">الأسبوع الأول</option>
+              <option value="الأسبوع الثاني">الأسبوع الثاني</option>
+              <option value="الأسبوع الثالث">الأسبوع الثالث</option>
+              <option value="الأسبوع الرابع">الأسبوع الرابع</option>
+              <option value="الأسبوع الخامس">الأسبوع الخامس</option>
+            </select>
+          </div>
+        </div>
+
+        <label style="display:block; margin-bottom:7px;">📞 اختر خانة المكالمة اللي هترفع تسجيلها أو تراجعها في الشيت (1 إلى 6):</label>
+        <div class="call-slots-bar" id="callSlotsBar"></div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="apiKeyInput">🔑 مفتاح Gemini API المشترك (للإدارة فقط):</label>
+            <input type="password" id="apiKeyInput" placeholder="حط الـ API Key هنا..." readonly />
+            <small style="color:var(--text-muted);">باقي المستخدمين مش محتاجين يدخلوا المفتاح؛ هيتخدم من الخادم.</small>
+            <div id="apiKeyStatus" class="status hidden" role="status"></div>
+          </div>
+          <div class="field">
+            <label for="modelSelect">🤖 موديل الذكاء الاصطناعي (ثابت):</label>
+            <select id="modelSelect" class="ui-select" disabled>
+              <option value="gemini-4-hydrogen" selected>⭐ Gemini 4 Hydrogen فقط</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="slotCallIdInput">🆔 رقم المكالمة / العميل لـ (م<span id="activeSlotNumLabel">1</span>):</label>
+            <input type="text" id="slotCallIdInput" placeholder="مثال: 010xxxx أو أوردر 450" />
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="audioFileInput" accept="audio/*" />
+          <div style="font-size:24px;">🎙️</div>
+          <div style="font-weight:700; font-size:14px;">اسحب تسجيل المكالمة هنا أو اضغط للاختيار — هينزل أوتوماتيك في (<span id="dropzoneSlotLabel">المكالمة الأولى</span>)</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">MP3, WAV, M4A, OGG, AAC (يفضل أقل من 18 ميجا)</div>
+          <div id="selectedFileName" style="color:#34d399; font-weight:700; margin-top:6px; font-size:13px;" class="hidden"></div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button type="button" id="analyzeBtn" class="btn btn-primary" style="flex:1; min-width:220px;" disabled>🚀 فرّغ المكالمة واسمع وقيّم بدقة</button>
+          <button type="button" id="stopBtn" class="btn btn-stop hidden">⏹️ إيقاف</button>
+          <button type="button" id="clearSlotBtn" class="btn btn-warn">🧹 مسح خانة المكالمة الحالية</button>
+        </div>
+
+        <div id="audioPlayerBox" class="audio-bar hidden">
+          <audio id="audioPlayer" controls></audio>
+          <span class="pill pill-cyan" id="callDurationBadge">⏱️ المدة: -- ث</span>
+          <span class="pill pill-green hidden" id="usedModelBadge">🤖 --</span>
+        </div>
+
+        <div id="statusMsg" class="status hidden"></div>
+
+        <div id="liveTranscriptCard" class="hidden" style="margin-top:12px;">
+          <label style="color:#34d399; display:block; margin-bottom:4px;">🎧 نص المكالمة كما سمعه الذكاء الاصطناعي (للتأكد من دقة السمع):</label>
+          <div id="liveTranscriptText" class="transcript-box"></div>
+        </div>
+      </section>
+
+      <div class="sheet-banner">
+        <div>
+          <div style="font-size:18px; font-weight:900;" id="bannerEmpName">نموذج تقييم جودة المكالمات</div>
+          <div style="font-size:13px; color:var(--text-muted);" id="bannerMeta">اختر موظفاً لبدء التقييم والحفظ في ملفه</div>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-excel" id="exportExcelBtn">📊 استخراج شيت Excel كامل بالملاحظات</button>
+          <button type="button" class="btn btn-print" id="printSheetBtn">🖨️ طباعة / PDF</button>
+          <button type="button" class="btn btn-secondary" id="openEmpProfileFromSheetBtn">📁 فتح ملف الموظف</button>
+        </div>
+      </div>
+
+      <div class="print-only-header" style="border:2px solid #000; padding:12px; margin-bottom:14px; text-align:center;">
+        <h2 style="margin:0 0 6px;" id="printCompanyTitle">نموذج تقييم متلقي الطلبات - Agent Monitoring Form</h2>
+        <div id="printEmpMeta" style="font-size:13px; font-weight:700;"></div>
+      </div>
+
+      <section class="glass-card">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="kpi-label">إجمالي الدرجة الفعلية</span>
+            <strong class="kpi-value" id="kpiGrandScore">0 / 162</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">النسبة المئوية الكلية</span>
+            <strong class="kpi-value" id="kpiGrandPercent">0%</strong>
+            <div class="progress-track"><div id="kpiProgressFill" class="progress-fill"></div></div>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">المكالمات المقيمة بالشيت</span>
+            <strong class="kpi-value" id="kpiCallsCount" style="color:#22d3ee;">0 / 6</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">حالة بنود الـ Critical (Killer)</span>
+            <strong class="kpi-value" id="kpiCriticalState" style="font-size:15px;">-</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>القسم</th>
+                <th>اسم القسم</th>
+                <th class="th-center">الدرجة المقررة</th>
+                <th class="th-center">الدرجة الفعلية (متوسط الشيت)</th>
+                <th class="th-center">النسبة</th>
+              </tr>
+            </thead>
+            <tbody id="summarySectionsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div id="sheetTablesContainer"></div>
+
+      <section class="glass-card">
+        <div class="card-title">
+          <span>📝 التفريغ الصوتي وتفاصيل كل بند لكل مكالمة (1 إلى 6)</span>
+          <span style="font-size:12px; color:var(--text-muted);">كل التعديلات بتتحفظ أوتوماتيك في ملف الموظف</span>
+        </div>
+        <div class="notes-grid" id="notesGridContainer"></div>
+      </section>
+
+      <div class="print-only-sign">
+        <div><strong>توقيع مراجع الجودة (QA):</strong> ______________________</div>
+        <div><strong>توقيع الموظف بالعلم:</strong> ______________________</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: EMPLOYEES & HISTORY -->
+    <div id="tabEmployees" class="hidden">
+      <div id="empDirectoryView">
+        <section class="glass-card">
+          <div class="card-title">
+            <span>👥 دليل الموظفين (اضغط على أي موظف لفتح ملفه وسجل الشهور والأسابيع)</span>
+            <button type="button" class="btn btn-primary btn-sm" id="addEmpModalBtn">➕ إضافة موظف جديد</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field">
+              <input type="text" id="empSearchInput" placeholder="🔍 ابحث باسم الموظف أو الكود أو الوردية..." />
+            </div>
+          </div>
+          <div class="emp-grid" id="empDirectoryGrid"></div>
+        </section>
+      </div>
+
+      <div id="empProfileView" class="hidden">
+        <section class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" id="backToDirectoryBtn" style="margin-bottom:8px;">⬅️ رجوع لقائمة الموظفين</button>
+              <h2 style="margin:0; font-size:22px; color:#34d399;" id="profileEmpName">-</h2>
+              <div style="font-size:13px; color:var(--text-muted);" id="profileEmpDetails">-</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="editProfileEmpBtn">✏️ تعديل بيانات الموظف</button>
+              <button type="button" class="btn btn-primary btn-sm" id="newSheetForEmpBtn">➕ إنشاء / فتح شيت لهذا الموظف</button>
+              <button type="button" class="btn btn-danger btn-sm" id="deleteProfileEmpBtn">🗑️ حذف الموظف</button>
+            </div>
+          </div>
+          <div class="kpi-grid" id="profileKpis"></div>
+        </section>
+
+        <section class="glass-card">
+          <div class="card-title">
+            <span>📅 سجل الشهور والأسابيع القديمة</span>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label for="profileMonthFilter" style="margin:0;">فلترة بالشهر:</label>
+              <select id="profileMonthFilter" class="ui-select" style="width:auto; min-width:170px;"></select>
+              <button type="button" class="btn btn-excel btn-sm hidden" id="exportMonthlyReportBtn">📊 استخراج تقرير الشهر كامل Excel</button>
+            </div>
+          </div>
+
+          <div id="monthlySummaryBanner" class="hidden" style="background:rgba(6,182,212,0.1); border:1px solid rgba(6,182,212,0.3); border-radius:12px; padding:12px 16px; margin-bottom:14px;"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الشهر</th>
+                  <th>الأسبوع</th>
+                  <th class="th-center">المكالمات المقيمة</th>
+                  <th class="th-center">الدرجة (من 162)</th>
+                  <th class="th-center">النسبة %</th>
+                  <th class="th-center">بونص التميز</th>
+                  <th class="th-center">حالة Critical</th>
+                  <th class="th-center">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="profileSheetsTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 3: SETTINGS & BACKUP -->
+    <div id="tabSettings" class="hidden">
+      <section class="glass-card">
+        <div class="card-title"><span>⚙️ إعدادات المنظومة والمطعم</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="companyNameInput">🏢 اسم المطعم / البراند (يظهر في الشيت وملف الـ Excel):</label>
+            <input type="text" id="companyNameInput" placeholder="مثال: مركز اتصالات مطعم نجف" />
+          </div>
+          <div class="field">
+            <label for="settingsApiKeyInput">🔑 مفتاح Gemini API المشترك (للإدارة فقط):</label>
+            <input type="password" id="settingsApiKeyInput" placeholder="AIza..." readonly />
+            <small style="color:var(--text-muted);">يتطلب كلمة مرور الإدارة، ويُحفظ على Firebase بدل متصفح كل مستخدم.</small>
+            <div id="settingsApiKeyStatus" class="status hidden" role="status"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="saveSettingsBtn">💾 حفظ الإعدادات</button>
+      </section>
+
+      <section class="glass-card">
+        <div class="card-title"><span>💾 النسخ الاحتياطي ونقل البيانات</span></div>
+        <p style="font-size:13.5px; color:#cbd5e1; line-height:1.7; margin-top:0;">
+          كل ملفات الموظفين وشيتات الشهور والأسابيع محفوظة أوتوماتيك على جهازك في المتصفح. يفضل تاخد نسخة احتياطية كل أسبوع عشان تقدر ترجع بياناتك لو فتحت النظام من جهاز تاني.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-excel" id="exportBackupBtn">⬇️ تحميل نسخة احتياطية كاملة (.json)</button>
+          <label class="btn btn-secondary" style="cursor:pointer;">
+            ⬆️ استرجاع نسخة احتياطية (.json)
+            <input type="file" id="importBackupInput" accept=".json" style="display:none;" />
+          </label>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Employee Modal -->
+  <div id="empModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin:0 0 14px; color:#34d399;" id="empModalTitle">➕ إضافة موظف جديد</h3>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="modalEmpName">اسم الموظف *</label>
+        <input type="text" id="modalEmpName" placeholder="مثال: كريم محمد" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="modalEmpCode">الرقم الوظيفي (ID)</label>
+          <input type="text" id="modalEmpCode" placeholder="مثال: 1054" />
+        </div>
+        <div class="field">
+          <label for="modalEmpShift">وردية العمل</label>
+          <input type="text" id="modalEmpShift" placeholder="صباحي / مسائي" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label for="modalEmpPhone">رقم التليفون</label>
+        <input type="text" id="modalEmpPhone" placeholder="010xxxxxxxx" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" id="closeEmpModalBtn">إلغاء</button>
+        <button type="button" class="btn btn-primary" id="saveEmpModalBtn">💾 حفظ الموظف</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminPasswordModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminPasswordTitle">
+    <form id="adminPasswordForm" class="modal-box">
+      <h2 id="adminPasswordTitle" style="margin:0 0 8px; color:#34d399; font-size:20px;">كلمة مرور الإدارة</h2>
+      <p id="adminPasswordDescription" style="margin:0 0 14px; color:#cbd5e1; font-size:13px;"></p>
+      <div class="field">
+        <label for="adminPasswordInput">كلمة المرور</label>
+        <input type="password" id="adminPasswordInput" autocomplete="current-password" required />
+      </div>
+      <div id="adminPasswordStatus" class="admin-password-status hidden" role="alert"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+        <button type="button" class="btn btn-secondary" id="cancelAdminPasswordBtn">إلغاء</button>
+        <button type="submit" class="btn btn-primary" id="confirmAdminPasswordBtn">تأكيد</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const CALL_SECTIONS = [
+      {
+        id: "sec1", short: "الأول", title: "خطوات أخذ الطلب", maxTotal: 75,
+        items: [
+          { id: "s1_1", text: "هل بدأ الموظف بتحية مناسبة للوقت وذكر اسمه؟", max: 5, critical: false },
+          { id: "s1_2", text: "هل راجع بيانات العميل حسب حالته: اسم الطلب والعنوان المسجل، أو سأل عن الاسم وسجل عنوان التوصيل للعميل الجديد؟", max: 10, critical: true },
+          { id: "s1_3", text: "هل سأل العميل عن رأيه في آخر أوردر؟", max: 5, critical: false },
+          { id: "s1_4", text: "هل سأل العميل عن الأصناف التي يريد طلبها؟", max: 10, critical: true },
+          { id: "s1_5", text: "هل اقترح حلوًا (مثل كريم كراميل أو مهلبية) ثم اقترح بطاطس أو سلطة أو مشروبًا؟", max: 10, critical: true },
+          { id: "s1_6", text: "هل راجع كل تفاصيل الأوردر مع العميل لتأكيده؟", max: 10, critical: true },
+          { id: "s1_7", text: "هل أخبر العميل بإجمالي قيمة الأوردر؟", max: 10, critical: true },
+          { id: "s1_8", text: "هل أخبر العميل بزمن وصول الأوردر المتوقع؟", max: 10, critical: true },
+          { id: "s1_9", text: "هل أنهى المكالمة بشكر العميل على اتصاله والتعبير عن أمله في مساعدته؟", max: 5, critical: false },
+        ],
+      },
+      {
+        id: "sec2", short: "الثاني", title: "خدمة العملاء", maxTotal: 45,
+        items: [
+          { id: "s2_1", text: "هل كان المتلقي في حالة استعداد لتلقي الطلب؟", max: 5, critical: false },
+          { id: "s2_2", text: "هل قام بتحية العميل؟", max: 5, critical: false },
+          { id: "s2_3", text: "هل كان المتلقي واضح في حديثه وأسلوبه مهذب؟", max: 5, critical: false },
+          { id: "s2_4", text: "هل كان المتلقي معتدل في نبرة الصوت؟", max: 5, critical: false },
+          { id: "s2_5", text: "هل استخدم المتلقي اسم العميل ولو مرة واحدة؟ يُحتسب حتى أثناء مراجعة البيانات أو إعادة الطلب", max: 5, critical: false },
+          { id: "s2_6", text: "هل قام المتلقي بفهم احتياجات العميل وإظهار الرغبة في المساعدة؟", max: 5, critical: false },
+          { id: "s2_7", text: "هل قام المتلقي بتجنب الرتابة والملل في المكالمة؟", max: 5, critical: false },
+          { id: "s2_8", text: "هل تم استئذان العميل لوضعه على الـ Hold أو تحويله مع شرح السبب؟", max: 5, critical: false },
+          { id: "s2_9", text: "هل كان المتلقي يستمع للعميل بدقة؟", max: 5, critical: false },
+        ],
+      },
+      {
+        id: "sec3", short: "الثالث", title: "السرعة ومتوسط التحدث (المثالي 90 - 120 ث)", maxTotal: 10,
+        items: [
+          { id: "s3_1", text: "هل قام المتلقي بأخذ بيانات وملاحظات العميل والطلب بالسرعة المطلوبة؟", max: 5, critical: false },
+          { id: "s3_2", text: "هل كان على سرعة ثابتة ومعقولة أثناء المكالمة؟", max: 5, critical: false },
+        ],
+      },
+      {
+        id: "sec5", short: "الخامس", title: "المعرفة بالمعلومات والمنتجات", maxTotal: 20,
+        items: [
+          { id: "s5_1", text: "هل أظهر المتلقي دراية كاملة بالمنيو والأسعار والعروض وسياسات التشغيل؟", max: 20, critical: false },
+        ],
+      },
+    ];
+
+    const ALL_CALL_ITEMS = CALL_SECTIONS.flatMap(s => s.items);
+    const BONUS_MAX = 12;
+    const GRAND_MAX = 162;
+    const CALL_NAMES = ["المكالمة الأولى", "المكالمة الثانية", "المكالمة الثالثة", "المكالمة الرابعة", "المكالمة الخامسة", "المكالمة السادسة"];
+    const CALL_HEX = ["#dc2626", "#16a34a", "#7c2d12", "#d97706", "#2563eb", "#0d9488"];
+    const WEEKS_LIST = ["الأسبوع الأول", "الأسبوع الثاني", "الأسبوع الثالث", "الأسبوع الرابع", "الأسبوع الخامس"];
+    const GEMINI_MODEL = "gemini-4-hydrogen";
+    const REQUEST_TIMEOUT_MS = 60000;
+    const DB_KEY = "elshamaa_qa_db_v2";
+    const GEMINI_FUNCTION_BASE = "https://us-central1-wahta-5ab2e.cloudfunctions.net";
+
+    function safeStorageGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+    function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val); } catch (e) {} }
+
+    let db = loadDB();
+
+    function loadDB() {
+      try {
+        const raw = safeStorageGet(DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            settings: parsed.settings || { apiKey: safeStorageGet("elshamaa_gemini_key") || "", companyName: "ELSHAMAA QA AI | مركز اتصالات الشماع" },
+            employees: Array.isArray(parsed.employees) ? parsed.employees : [],
+            sheets: Array.isArray(parsed.sheets) ? parsed.sheets : []
+          };
+        }
+      } catch (e) {}
+      return {
+        settings: { apiKey: safeStorageGet("elshamaa_gemini_key") || "", companyName: "ELSHAMAA QA AI | مركز اتصالات الشماع" },
+        employees: [{ id: "emp_default_1", name: "موظف تجريبي", empCode: "1001", shift: "صباحي", phone: "01000000000", createdAt: new Date().toISOString() }],
+        sheets: []
+      };
+    }
+
+    function saveDB() {
+      safeStorageSet(DB_KEY, JSON.stringify(db));
+      if (db.settings.apiKey) safeStorageSet("elshamaa_gemini_key", db.settings.apiKey);
+      updateHeaderBadges();
+    }
+
+    function normalizeOrderStepScores() {
+      let changed = false;
+      db.sheets.forEach(sheet => {
+        if (!Array.isArray(sheet.calls)) return;
+        sheet.calls.forEach(call => {
+          if (!call.evaluated) return;
+          if (!call.scores) call.scores = {};
+          CALL_SECTIONS[0].items.forEach(item => {
+            const score = Number(call.scores[item.id]);
+            const normalizedScore = score === item.max ? item.max : 0;
+            if (call.scores[item.id] !== normalizedScore) {
+              call.scores[item.id] = normalizedScore;
+              changed = true;
+            }
+          });
+        });
+      });
+      if (changed) saveDB();
+    }
+
+    function createEmptyCallSlot() {
+      return {
+        evaluated: false, callId: "", durationSec: 0, modelUsed: "",
+        transcript: "", summary: "", scores: {}, reasons: {},
+        sectionNotes: { sec1: "", sec2: "", sec3: "", sec5: "" },
+        supervisorNote: ""
+      };
+    }
+
+    function getOrCreateSheet(employeeId, month, week) {
+      let sheet = db.sheets.find(s => s.employeeId === employeeId && s.month === month && s.week === week);
+      if (!sheet) {
+        sheet = {
+          id: "sheet_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          employeeId, month, week, bonusScore: 12, bonusNote: "", updatedAt: new Date().toISOString(),
+          calls: Array.from({ length: 6 }, () => createEmptyCallSlot())
+        };
+        db.sheets.push(sheet);
+        saveDB();
+      } else {
+        sheet.calls.forEach(c => { if (!c.sectionNotes) c.sectionNotes = { sec1: "", sec2: "", sec3: "", sec5: "" }; });
+      }
+      return sheet;
+    }
+
+    function buildSectionAutoNote(callObj, sec) {
+      if (!callObj || !callObj.evaluated) return "";
+      const missed = [];
+      sec.items.forEach(it => {
+        const sc = Number(callObj.scores[it.id] ?? (sec.id === "sec1" ? 0 : it.max));
+        if (sc < it.max) {
+          const r = (callObj.reasons && callObj.reasons[it.id]) ? callObj.reasons[it.id] : "لم يتم تنفيذه";
+          missed.push(`${it.text.replace(/^هل (قام المتلقي |تم |قام |كان المتلقي )/, "").replace("؟", "")}: ${r}`);
+        }
+      });
+      if (missed.length === 0) {
+        if (sec.id === "sec5" && callObj.reasons && callObj.reasons.s5_1) return callObj.reasons.s5_1;
+        return "ممتاز — التزم بكل بنود القسم بدون ملاحظات سلبية.";
+      }
+      return missed.join(" | ");
+    }
+
+    const now = new Date();
+    const currentMonthStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+
+    let state = {
+      activeEmpId: db.employees[0]?.id || "",
+      activeMonth: currentMonthStr,
+      activeWeek: "الأسبوع الأول",
+      activeSlotIdx: 0,
+      profileEmpId: null,
+      editingEmpId: null,
+      selectedFile: null,
+      callDurationSec: 0,
+      activeController: null,
+      userCancelled: false,
+      timerInterval: null
+    };
+
+    function calcSheetMetrics(sheet) {
+      if (!sheet) return { secActual: { sec1: 0, sec2: 0, sec3: 0, sec4: 0, sec5: 0 }, itemAverages: {}, totalScore: 0, percent: 0, evaluatedCount: 0, criticalFails: 0, callSummaries: [] };
+
+      const evalIndices = [];
+      sheet.calls.forEach((c, idx) => { if (c.evaluated) evalIndices.push(idx); });
+      const evaluatedCount = evalIndices.length;
+
+      const secActual = { sec1: 0, sec2: 0, sec3: 0, sec4: Number(sheet.bonusScore ?? 0), sec5: 0 };
+      const itemAverages = {};
+      let criticalFails = 0;
+
+      CALL_SECTIONS.forEach(sec => {
+        let secSum = 0;
+        sec.items.forEach(item => {
+          if (evaluatedCount === 0) { itemAverages[item.id] = 0; return; }
+          let sum = 0, count = 0;
+          evalIndices.forEach(idx => {
+            const val = sheet.calls[idx].scores[item.id];
+            if (val !== undefined && val !== null && val !== "") {
+              sum += Number(val);
+              count++;
+              if (item.critical && Number(val) === 0) criticalFails++;
+            }
+          });
+          const avg = count > 0 ? sum / count : 0;
+          itemAverages[item.id] = avg;
+          secSum += avg;
+        });
+        secActual[sec.id] = secSum;
+      });
+
+      const totalScore = evaluatedCount === 0 ? 0 : secActual.sec1 + secActual.sec2 + secActual.sec3 + secActual.sec4 + secActual.sec5;
+      const percent = evaluatedCount === 0 ? 0 : Math.round((totalScore / GRAND_MAX) * 100);
+
+      const callSummaries = sheet.calls.map(c => {
+        if (!c.evaluated) return { evaluated: false, score: 0, criticalFail: false };
+        let sum = 0, crit = false;
+        ALL_CALL_ITEMS.forEach(it => {
+          const v = Number(c.scores[it.id] ?? 0);
+          sum += v;
+          if (it.critical && v === 0) crit = true;
+        });
+        return { evaluated: true, score: sum, max: 150, criticalFail: crit };
+      });
+
+      return { secActual, itemAverages, totalScore, percent, evaluatedCount, criticalFails, callSummaries };
+    }
+
+    const sheetEmpSelect = document.getElementById("sheetEmpSelect");
+    const sheetMonthInput = document.getElementById("sheetMonthInput");
+    const sheetWeekSelect = document.getElementById("sheetWeekSelect");
+    const callSlotsBar = document.getElementById("callSlotsBar");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const slotCallIdInput = document.getElementById("slotCallIdInput");
+    const audioFileInput = document.getElementById("audioFileInput");
+    const dropzone = document.getElementById("dropzone");
+    const selectedFileName = document.getElementById("selectedFileName");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const clearSlotBtn = document.getElementById("clearSlotBtn");
+    const audioPlayerBox = document.getElementById("audioPlayerBox");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const callDurationBadge = document.getElementById("callDurationBadge");
+    const usedModelBadge = document.getElementById("usedModelBadge");
+    const statusMsg = document.getElementById("statusMsg");
+    const liveTranscriptCard = document.getElementById("liveTranscriptCard");
+    const liveTranscriptText = document.getElementById("liveTranscriptText");
+
+    function init() {
+      normalizeOrderStepScores();
+      apiKeyInput.value = db.settings.apiKey || "";
+      document.getElementById("settingsApiKeyInput").value = db.settings.apiKey || "";
+      document.getElementById("companyNameInput").value = db.settings.companyName || "";
+      document.getElementById("headerBrandTitle").textContent = db.settings.companyName || "ELSHAMAA QA AI";
+
+      sheetMonthInput.value = state.activeMonth;
+      sheetWeekSelect.value = state.activeWeek;
+
+      populateEmployeeDropdown();
+      updateHeaderBadges();
+      renderActiveSheet();
+      bindEvents();
+      initializeAdminKeyGate();
+    }
+
+    function updateHeaderBadges() {
+      document.getElementById("totalEmployeesBadge").textContent = `👥 ${db.employees.length} موظف`;
+      const nonEmptySheets = db.sheets.filter(s => s.calls.some(c => c.evaluated)).length;
+      document.getElementById("totalSheetsBadge").textContent = `📋 ${nonEmptySheets} شيت محفوظ`;
+    }
+
+    function populateEmployeeDropdown() {
+      sheetEmpSelect.innerHTML = "";
+      if (db.employees.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "-- أضف موظفاً أولاً --";
+        sheetEmpSelect.appendChild(opt);
+        state.activeEmpId = "";
+        return;
+      }
+      db.employees.forEach(emp => {
+        const opt = document.createElement("option");
+        opt.value = emp.id;
+        opt.textContent = `${emp.name}${emp.empCode ? ` (${emp.empCode})` : ""}`;
+        sheetEmpSelect.appendChild(opt);
+      });
+      if (!db.employees.some(e => e.id === state.activeEmpId)) state.activeEmpId = db.employees[0].id;
+      sheetEmpSelect.value = state.activeEmpId;
+    }
+
+    function getCurrentSheet() {
+      if (!state.activeEmpId) return null;
+      return getOrCreateSheet(state.activeEmpId, state.activeMonth, state.activeWeek);
+    }
+
+    function renderActiveSheet() {
+      const emp = db.employees.find(e => e.id === state.activeEmpId);
+      const sheet = getCurrentSheet();
+
+      if (!emp || !sheet) {
+        document.getElementById("bannerEmpName").textContent = "أضف موظفاً لبدء التقييم";
+        document.getElementById("sheetTablesContainer").innerHTML = "";
+        return;
+      }
+
+      const activeCall = sheet.calls[state.activeSlotIdx];
+      slotCallIdInput.value = activeCall.callId || "";
+      document.getElementById("activeSlotNumLabel").textContent = state.activeSlotIdx + 1;
+      document.getElementById("dropzoneSlotLabel").textContent = CALL_NAMES[state.activeSlotIdx];
+
+      if (activeCall.transcript) {
+        liveTranscriptText.textContent = activeCall.transcript;
+        liveTranscriptCard.classList.remove("hidden");
+      } else {
+        liveTranscriptCard.classList.add("hidden");
+      }
+
+      document.getElementById("bannerEmpName").textContent = `شيت تقييم: ${emp.name} ${emp.empCode ? `(#${emp.empCode})` : ""}`;
+      document.getElementById("bannerMeta").textContent = `📅 الشهر: ${formatMonthAr(sheet.month)} • 🗓️ ${sheet.week} • 🕒 الوردية: ${emp.shift || "غير محددة"} • 📞 ${emp.phone || "-"}`;
+      document.getElementById("printCompanyTitle").textContent = `${db.settings.companyName || "ELSHAMAA QA AI"} — نموذج تقييم متلقي الطلبات`;
+      document.getElementById("printEmpMeta").textContent = `الموظف: ${emp.name} | الرقم الوظيفي: ${emp.empCode || "-"} | الوردية: ${emp.shift || "-"} | الشهر: ${sheet.month} | ${sheet.week}`;
+
+      const metrics = calcSheetMetrics(sheet);
+
+      callSlotsBar.innerHTML = "";
+      sheet.calls.forEach((c, idx) => {
+        const sumInfo = metrics.callSummaries[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `call-slot-btn ${idx === state.activeSlotIdx ? "active" : ""} ${sumInfo.evaluated ? (sumInfo.criticalFail ? "killer" : "done") : ""}`;
+        btn.innerHTML = `
+          <span class="slot-title"><span class="call-col-badge c-${idx + 1}">${idx + 1}</span> ${CALL_NAMES[idx]}</span>
+          <span class="slot-meta">${sumInfo.evaluated ? `✅ ${sumInfo.score}/150 ${sumInfo.criticalFail ? "⚠️ Critical" : ""}` : "⏳ فارغ (جاهز للتقييم)"}</span>
+        `;
+        btn.addEventListener("click", () => { state.activeSlotIdx = idx; renderActiveSheet(); });
+        callSlotsBar.appendChild(btn);
+      });
+
+      document.getElementById("kpiGrandScore").textContent = `${round1(metrics.totalScore)} / ${GRAND_MAX}`;
+      document.getElementById("kpiGrandPercent").textContent = `${metrics.percent}%`;
+      document.getElementById("kpiProgressFill").style.width = `${metrics.percent}%`;
+      document.getElementById("kpiCallsCount").textContent = `${metrics.evaluatedCount} / 6`;
+
+      const critEl = document.getElementById("kpiCriticalState");
+      if (metrics.evaluatedCount === 0) { critEl.textContent = "في انتظار التقييم"; critEl.style.color = "#94a3b8"; }
+      else if (metrics.criticalFails === 0) { critEl.textContent = "✅ ناجح (0 أخطاء Killer)"; critEl.style.color = "#34d399"; }
+      else { critEl.textContent = `❌ ${metrics.criticalFails} بند Critical بصفر`; critEl.style.color = "#f87171"; }
+
+      const summaryRows = [
+        { num: "الأول", name: "خطوات أخذ الطلب", max: 75, act: metrics.secActual.sec1 },
+        { num: "الثاني", name: "خدمة العملاء", max: 45, act: metrics.secActual.sec2 },
+        { num: "الثالث", name: "السرعة", max: 10, act: metrics.secActual.sec3 },
+        { num: "الرابع", name: "التميز في الخدمة (بونص)", max: 12, act: metrics.evaluatedCount > 0 ? metrics.secActual.sec4 : 0 },
+        { num: "الخامس", name: "المعرفة بالمعلومات والمنتجات", max: 20, act: metrics.secActual.sec5 },
+      ];
+      document.getElementById("summarySectionsTbody").innerHTML = summaryRows.map(r => {
+        const p = metrics.evaluatedCount > 0 ? Math.round((r.act / r.max) * 100) : 0;
+        return `<tr><td><strong>${r.num}</strong></td><td>${r.name}</td><td class="td-center">${r.max}</td><td class="td-center" style="font-weight:800; color:#34d399;">${round1(r.act)}</td><td class="td-center"><strong>${p}%</strong></td></tr>`;
+      }).join("") + `<tr style="background:rgba(16,185,129,0.12); font-weight:900;"><td colspan="2">الإجمالي الكلي للشيت</td><td class="td-center">${GRAND_MAX}</td><td class="td-center" style="color:#34d399;">${round1(metrics.totalScore)}</td><td class="td-center">${metrics.percent}%</td></tr>`;
+
+      const container = document.getElementById("sheetTablesContainer");
+      container.innerHTML = "";
+
+      CALL_SECTIONS.forEach(sec => {
+        const card = document.createElement("section");
+        card.className = "glass-card";
+        const secAct = metrics.secActual[sec.id] || 0;
+
+        const notesRowsHtml = CALL_NAMES.map((cName, idx) => {
+          const callObj = sheet.calls[idx];
+          const val = (callObj.sectionNotes && callObj.sectionNotes[sec.id]) ? callObj.sectionNotes[sec.id] : "";
+          return `
+            <div class="sec-note-row">
+              <span class="sec-note-label lbl-c${idx + 1}">${cName} :</span>
+              <input type="text" class="sec-note-input" data-cidx="${idx}" data-secid="${sec.id}"
+                     value="${escapeHtml(val)}" placeholder="${callObj.evaluated ? "اكتب ملاحظة..." : "لم يتم تقييم المكالمة بعد..."}" />
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="section-header">
+            <span>القسم ${sec.short} / ${sec.title}</span>
+            <span class="section-score-pill">الإجمالي: ${round1(secAct)} / ${sec.maxTotal}</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="min-width:250px;">البند</th>
+                  <th class="th-center">النهائي</th>
+                  <th class="th-center">الفعلي</th>
+                  ${[1,2,3,4,5,6].map(n => `<th class="th-center"><span class="call-col-badge c-${n}">م${n}</span></th>`).join("")}
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="sec-notes-box">
+            <span class="sec-notes-title">ملاحظات القسم ${sec.short}</span>
+            ${notesRowsHtml}
+          </div>
+        `;
+
+        const tbody = card.querySelector("tbody");
+        sec.items.forEach(item => {
+          const tr = document.createElement("tr");
+          const avg = metrics.itemAverages[item.id] || 0;
+          let cellsHtml = `
+            <td>${item.text}${item.critical ? '<span class="badge-critical">KILLER</span>' : ""}</td>
+            <td class="td-center"><strong>${item.max}</strong></td>
+            <td class="td-center" style="color:#22d3ee; font-weight:800;">${metrics.evaluatedCount > 0 ? round1(avg) : "-"}</td>
+          `;
+
+          for (let cIdx = 0; cIdx < 6; cIdx++) {
+            const callObj = sheet.calls[cIdx];
+            const val = callObj.scores[item.id];
+            const hasVal = callObj.evaluated && val !== undefined && val !== "";
+            const numVal = hasVal ? Number(val) : null;
+            const cls = !hasVal ? "empty" : (numVal > 0 ? "pass" : "fail");
+            const options = sec.id === "sec1"
+              ? [item.max, 0]
+              : Array.from({ length: item.max + 1 }, (_, score) => item.max - score);
+
+            cellsHtml += `
+              <td class="td-center">
+                <select class="cell-select ${cls}" data-cidx="${cIdx}" data-itemid="${item.id}" data-secid="${sec.id}" data-max="${item.max}">
+                  <option value="" ${!hasVal ? "selected" : ""}>--</option>
+                  ${options.map(op => `<option value="${op}" ${hasVal && numVal === op ? "selected" : ""}>${op}</option>`).join("")}
+                </select>
+              </td>
+            `;
+          }
+          tr.innerHTML = cellsHtml;
+          tbody.appendChild(tr);
+        });
+
+        container.appendChild(card);
+
+        if (sec.id === "sec3") {
+          const bonusCard = document.createElement("section");
+          bonusCard.className = "glass-card";
+          bonusCard.innerHTML = `
+            <div class="section-header">
+              <span>القسم الرابع / التميز في الخدمة (يضاف الـ 12 درجة بونص)</span>
+              <span class="section-score-pill">${sheet.bonusScore ?? 0} / ${BONUS_MAX}</span>
+            </div>
+            <div class="grid-2" style="align-items:center; margin-bottom:0;">
+              <div class="field">
+                <label for="bonusScoreSelect">🏆 درجة بونص التميز في الخدمة للشيت بالكامل (من 0 إلى 12):</label>
+                <select id="bonusScoreSelect" class="ui-select">
+                  ${[12, 10, 8, 6, 4, 2, 0].map(v => `<option value="${v}" ${Number(sheet.bonusScore ?? 12) === v ? "selected" : ""}>${v} / 12</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label for="bonusNoteInput">💬 سبب درجة التميز:</label>
+                <input type="text" id="bonusNoteInput" value="${escapeHtml(sheet.bonusNote || "")}" placeholder="ملاحظة حول تميز الموظف في التعامل..." />
+              </div>
+            </div>
+          `;
+          container.appendChild(bonusCard);
+        }
+      });
+
+      container.querySelectorAll(".cell-select").forEach(sel => {
+        sel.addEventListener("change", (e) => {
+          const cIdx = Number(e.target.dataset.cidx);
+          const itemId = e.target.dataset.itemid;
+          const secId = e.target.dataset.secid;
+          const val = e.target.value;
+
+          if (val === "") {
+            if (secId === "sec1") {
+              sheet.calls[cIdx].scores[itemId] = 0;
+              sheet.calls[cIdx].evaluated = true;
+            } else {
+              delete sheet.calls[cIdx].scores[itemId];
+              sheet.calls[cIdx].evaluated = ALL_CALL_ITEMS.some(it => sheet.calls[cIdx].scores[it.id] !== undefined);
+            }
+          } else {
+            if (!sheet.calls[cIdx].evaluated) {
+              ALL_CALL_ITEMS.forEach(it => {
+                if (sheet.calls[cIdx].scores[it.id] === undefined) {
+                  sheet.calls[cIdx].scores[it.id] = it.id.startsWith("s1_") ? 0 : it.max;
+                }
+              });
+              sheet.calls[cIdx].evaluated = true;
+            }
+            sheet.calls[cIdx].scores[itemId] = Number(val);
+          }
+
+          const secObj = CALL_SECTIONS.find(s => s.id === secId);
+          if (secObj) {
+            if (!sheet.calls[cIdx].sectionNotes) sheet.calls[cIdx].sectionNotes = {};
+            sheet.calls[cIdx].sectionNotes[secId] = buildSectionAutoNote(sheet.calls[cIdx], secObj);
+          }
+
+          sheet.updatedAt = new Date().toISOString();
+          saveDB();
+          renderActiveSheet();
+        });
+      });
+
+      container.querySelectorAll(".sec-note-input").forEach(inp => {
+        inp.addEventListener("input", (e) => {
+          const cIdx = Number(e.target.dataset.cidx);
+          const secId = e.target.dataset.secid;
+          if (!sheet.calls[cIdx].sectionNotes) sheet.calls[cIdx].sectionNotes = {};
+          sheet.calls[cIdx].sectionNotes[secId] = e.target.value;
+          sheet.updatedAt = new Date().toISOString();
+          saveDB();
+        });
+      });
+
+      const bonusSelect = document.getElementById("bonusScoreSelect");
+      if (bonusSelect) {
+        bonusSelect.addEventListener("change", (e) => {
+          sheet.bonusScore = Number(e.target.value);
+          sheet.updatedAt = new Date().toISOString();
+          saveDB();
+          renderActiveSheet();
+        });
+      }
+
+      const bonusNoteInput = document.getElementById("bonusNoteInput");
+      if (bonusNoteInput) {
+        bonusNoteInput.addEventListener("input", (e) => {
+          sheet.bonusNote = e.target.value;
+          sheet.updatedAt = new Date().toISOString();
+          saveDB();
+        });
+      }
+
+      const notesGrid = document.getElementById("notesGridContainer");
+      notesGrid.innerHTML = "";
+      sheet.calls.forEach((c, idx) => {
+        const sumInfo = metrics.callSummaries[idx];
+        const card = document.createElement("div");
+        card.className = "note-card";
+
+        let reasonsHtml = `<div style="color:#64748b; font-size:12px;">لم يتم تقييم هذه المكالمة بعد.</div>`;
+        if (c.evaluated) {
+          const itemsWithReasons = ALL_CALL_ITEMS.map(it => {
+            const sc = c.scores[it.id];
+            const rs = c.reasons[it.id];
+            const isZero = Number(sc) === 0;
+            return `<div class="reason-item"><strong style="color:${isZero ? "#f87171" : "#34d399"};">[${sc}/${it.max}]</strong> <span>${it.text}</span>${rs ? `<div style="color:#94a3b8; margin-right:8px;">↳ ${escapeHtml(rs)}</div>` : ""}</div>`;
+          }).join("");
+
+          reasonsHtml = `
+            ${c.summary ? `<div style="background:rgba(6,182,212,0.12); padding:8px; border-radius:8px; margin-bottom:8px; font-size:12.5px;"><strong style="color:#22d3ee;">ملخص AI:</strong> ${escapeHtml(c.summary)}</div>` : ""}
+            ${c.transcript ? `<details><summary>🎧 عرض تفريغ المكالمة (اللي سمعه AI)</summary><div class="transcript-box">${escapeHtml(c.transcript)}</div></details>` : ""}
+            <div class="reason-list">${itemsWithReasons || "تم التقييم يدوياً."}</div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="note-card-header">
+            <span><span class="call-col-badge c-${idx + 1}">م${idx + 1}</span> ${CALL_NAMES[idx]} ${c.callId ? `(${escapeHtml(c.callId)})` : ""}</span>
+            <span class="pill ${sumInfo.evaluated ? (sumInfo.criticalFail ? "pill-red" : "pill-green") : "pill-cyan"}">${sumInfo.evaluated ? `${sumInfo.score}/150` : "فارغ"}</span>
+          </div>
+          ${reasonsHtml}
+          <div class="field" style="margin-top:8px;">
+            <label>ملاحظة عامة للمراجع على ${CALL_NAMES[idx]}:</label>
+            <input type="text" class="sup-note-input" data-cidx="${idx}" value="${escapeHtml(c.supervisorNote || "")}" placeholder="اكتب ملاحظتك العامة..." />
+          </div>
+        `;
+        notesGrid.appendChild(card);
+      });
+
+      notesGrid.querySelectorAll(".sup-note-input").forEach(inp => {
+        inp.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.cidx);
+          sheet.calls[idx].supervisorNote = e.target.value;
+          sheet.updatedAt = new Date().toISOString();
+          saveDB();
+        });
+      });
+    }
+
+    function handleAudioFile(file) {
+      if (!file) return;
+      state.selectedFile = file;
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      selectedFileName.textContent = `✅ الملف: ${file.name} (${sizeMB} ميجا)`;
+      selectedFileName.classList.remove("hidden");
+
+      audioPlayer.src = URL.createObjectURL(file);
+      audioPlayerBox.classList.remove("hidden");
+      usedModelBadge.classList.add("hidden");
+      analyzeBtn.disabled = false;
+
+      audioPlayer.onloadedmetadata = () => {
+        state.callDurationSec = Math.round(audioPlayer.duration);
+        callDurationBadge.textContent = `⏱️ المدة: ${state.callDurationSec} ثانية`;
+      };
+    }
+
+    async function analyzeCurrentAudio() {
+      const sheet = getCurrentSheet();
+      if (!sheet) return showStatus("أضف موظفاً أولاً.", "error");
+      if (!state.selectedFile) return showStatus("من فضلك اختار ملف المكالمة.", "error");
+
+      const sizeMB = state.selectedFile.size / (1024 * 1024);
+      if (sizeMB > 18) return showStatus(`حجم الملف (${sizeMB.toFixed(1)} ميجا) كبير على الرفع المباشر، يفضل أقل من 18 ميجا.`, "error");
+
+      state.userCancelled = false;
+      analyzeBtn.disabled = true;
+      stopBtn.classList.remove("hidden");
+
+      try {
+        showStatus("جاري تجهيز ملف الصوت...", "loading", true);
+        const base64Audio = await fileToBase64(state.selectedFile);
+        const mimeType = getValidAudioMimeType(state.selectedFile);
+        const prompt = buildEgyptianPrompt(state.callDurationSec);
+
+        const { evaluation, modelUsed } = await callGeminiModel(GEMINI_MODEL, prompt, mimeType, base64Audio);
+
+        stopTimer();
+
+        const slotIdx = state.activeSlotIdx;
+        const slot = sheet.calls[slotIdx];
+        slot.evaluated = true;
+        slot.callId = slotCallIdInput.value.trim() || `مكالمة-${slotIdx + 1}`;
+        slot.durationSec = state.callDurationSec;
+        slot.modelUsed = modelUsed;
+        slot.transcript = evaluation.transcript || "";
+        slot.summary = evaluation.summary || "";
+        slot.scores = {};
+        slot.reasons = {};
+
+        ALL_CALL_ITEMS.forEach(item => {
+          const ev = evaluation[item.id];
+          if (ev !== undefined && ev !== null) {
+            const rawScore = typeof ev === "object" ? ev.score : ev;
+            const rawReason = typeof ev === "object" ? (ev.reason || "") : "";
+            let sc = Number(rawScore);
+            sc = Math.min(item.max, Math.max(0, Number.isFinite(sc) ? Math.round(sc) : item.max));
+            if (item.id.startsWith("s1_")) sc = sc === item.max ? item.max : 0;
+            slot.scores[item.id] = sc;
+            slot.reasons[item.id] = rawReason;
+          } else {
+            slot.scores[item.id] = item.id.startsWith("s1_") ? 0 : item.max;
+            slot.reasons[item.id] = "";
+          }
+        });
+
+        slot.sectionNotes = {};
+        CALL_SECTIONS.forEach(sec => {
+          slot.sectionNotes[sec.id] = buildSectionAutoNote(slot, sec);
+        });
+
+        if (evaluation.bonus_suggestion !== undefined && sheet.calls.filter(c => c.evaluated).length === 1) {
+          sheet.bonusScore = Math.min(12, Math.max(0, Number(evaluation.bonus_suggestion) || 12));
+          if (evaluation.bonus_reason) sheet.bonusNote = evaluation.bonus_reason;
+        }
+
+        sheet.updatedAt = new Date().toISOString();
+        saveDB();
+
+        usedModelBadge.textContent = `🤖 ${modelUsed}`;
+        usedModelBadge.classList.remove("hidden");
+        renderActiveSheet();
+        showStatus(`تم تفريغ وسماع وتقييم (${CALL_NAMES[slotIdx]}) وكتابة ملاحظات كل قسم بنجاح بواسطة ${modelUsed}!`, "success");
+      } catch (err) {
+        stopTimer();
+        if (!state.userCancelled) {
+          console.error(err);
+          showStatus("حصل خطأ: " + err.message, "error");
+        }
+      } finally {
+        analyzeBtn.disabled = false;
+        stopBtn.classList.add("hidden");
+        state.activeController = null;
+      }
+    }
+
+    async function callGeminiModel(model, prompt, mimeType, base64Audio) {
+      if (state.userCancelled) throw new Error("تم الإيقاف");
+      startTimerStatus(`جاري تفريغ وسماع المكالمة على (${model})`);
+
+      state.activeController = new AbortController();
+      let timedOut = false;
+      const timeoutId = setTimeout(() => { timedOut = true; state.activeController.abort(); }, REQUEST_TIMEOUT_MS);
+
+      try {
+        const response = await fetch(`${GEMINI_FUNCTION_BASE}/analyzeCall`, {
+          method: "POST",
+          signal: state.activeController.signal,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model, prompt, mimeType, base64Audio })
+        });
+        clearTimeout(timeoutId);
+        const data = await response.json();
+
+        if (!response.ok) {
+          const message = data.error?.message || `HTTP ${response.status}`;
+          if (response.status === 503 && /لم يحفظ المدير مفتاح Gemini/.test(message)) {
+            throw new Error("الإدارة لم تحفظ مفتاح Gemini المشترك على الخادم بعد.");
+          }
+          throw new Error(message);
+        }
+
+        let rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        rawText = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error("الرد من Gemini 4 مش بصيغة JSON سليمة");
+        return { evaluation: JSON.parse(jsonMatch[0]), modelUsed: model };
+      } catch (error) {
+        clearTimeout(timeoutId);
+        stopTimer();
+        if (state.userCancelled) throw new Error("تم الإيقاف");
+        throw new Error(timedOut ? "Gemini 4 اتأخر أكتر من 60 ثانية." : error.message);
+      }
+    }
+
+    function buildEgyptianPrompt(duration) {
+      return `
+أنت مراجع جودة (Quality Assurance) مصري محترف وصارم في تطبيق المعايير الثابتة، ومختص في مكالمات كول سنتر المطاعم والدليفري في مصر باللهجة المصرية.
+
+⚠️ خطوات إلزامية لثبات النتيجة 100% ودقة السمع:
+1. **فرّغ المكالمة حرفياً الأول في "transcript"**: اسمع التسجيل كله سطر بسطر واكتبه بصيغة:
+   الموظف: ...
+   العميل: ...
+2. **التفريق التام بين الموظف والعميل**: لا تنسب كلام العميل للموظف أبداً.
+3. **ممنوع التخمين**: احكم فقط من الكلام المكتوب في الـ transcript. لو جزء فيه تشويش ومسموعش اكتب [غير واضح].
+
+📋 قواعد التقييم:
+- **بنود خطوات أخذ الطلب s1_1 إلى s1_9 ثنائية فقط**: الدرجة الكاملة إذا نُفذت الخطوة المطلوبة كما هو موضح أدناه، وصفر إذا لم تُنفذ كاملة أو حصل تصرف مختلف عنها. لا تستخدم درجات وسطية لهذه البنود، ولا تعتبر أي خطوة أخرى بديلة عنها. اعتمد على دليل واضح من كلام الموظف في التفريغ؛ كلام العميل لا يُحتسب تنفيذًا للموظف.
+- **باقي البنود بما فيها KILLER**: اختر درجة صحيحة من 0 إلى الحد الأقصى، وكل الدرجات متاحة بدون قفزات. أعطِ الدرجة حسب جودة التنفيذ، ولا ترفعها دون دليل واضح.
+- في البنود الأخرى فقط: أعطِ الدرجة حسب جودة التنفيذ وخصم درجات تدريجياً حسب مقدار النقص أو القصور. أعطِ 0 إذا لم يُنفذ البند إطلاقاً أو كان تنفيذه غير صحيح تماماً. لا ترفع الدرجة بدون دليل واضح من المكالمة.
+- **s1_1 (5 أو 0)**: في بداية المكالمة، يحيّي العميل بتحية مناسبة للوقت ويذكر اسم الموظف، مثل "صباح الخير، معاك أحمد". يلزم وجود التحية واسم الموظف؛ غير ذلك صفر.
+- **s1_2 (10 أو 0)**: للعميل المسجل: يسأل أن الأوردر باسم من/يؤكد اسم العميل، يخاطبه باسمه، ويراجع عنوان التوصيل المسجل. للعميل الجديد: يسأل عن الاسم الذي سيسجل به الأوردر، يخاطبه باسمه بعد معرفته، ويسجل عنوان التوصيل معه. قيّم الحالة المناسبة فقط؛ نقص أي جزء مطلوب أو القيام بإجراء مختلف = صفر. لا تشترط مراجعة رقم الهاتف لأنها غير واردة في الخطوات.
+- **s1_3 (5 أو 0)**: يسأل العميل بوضوح عن رأيه في آخر أوردر.
+- **s1_4 (10 أو 0)**: يسأل العميل عمّا يريد طلبه اليوم، مثل "أوردرنا النهارده هيكون عبارة عن إيه؟". اقتراح العرض وحده لا يُحتسب أخذًا للطلب.
+- **s1_5 (10 أو 0)**: يقترح شيئًا حلوًا مثل كريم كراميل أو مهلبية، ثم يكمل اقتراح الوجبة بسؤال عن بطاطس أو سلطة أو مشروب. يلزم المرحلتان؛ طلب العميل للصنف من نفسه لا يُحتسب اقتراحًا من الموظف.
+- **s1_6 (10 أو 0)**: يراجع الأوردر كاملًا مع العميل لتأكيده؛ إذا لم يراجع كل تفاصيل الأصناف والكميات والتعديلات المذكورة في المكالمة فالتقييم صفر.
+- **s1_7 (10 أو 0)**: يذكر إجمالي قيمة الأوردر بوضوح؛ ذكر أسعار الأصناف فقط دون الإجمالي = صفر.
+- **s1_8 (10 أو 0)**: يذكر زمن وصول متوقعًا واضحًا للأوردر (بالدقائق أو بوقت محدد). لا تشترط اسم الفرع أو التيم.
+- **s1_9 (5 أو 0)**: ينهي المكالمة بشكر العميل على اتصاله اليوم والتعبير عن أمله في أنه استطاع مساعدته. لا تشترط صياغة حرفية، لكن غياب أي من المعنيين = صفر.
+- **s2_1 (من 0 إلى 5)**: هل كان مستعداً لتلقي الطلب فور الرد بدون تأخير؟
+- **s2_2 (من 0 إلى 5)**: هل قام بتحية العميل؟
+- **s2_3 (من 0 إلى 5)**: هل كان واضحاً ومهذباً؟
+- **s2_4 (من 0 إلى 5)**: هل كانت نبرة صوته معتدلة؟
+- **s2_5 (من 0 إلى 5)**: أعطِ الدرجة كاملة إذا قال الموظف اسم العميل بوضوح مرة واحدة على الأقل في أي موضع بالمكالمة، حتى لو قاله أثناء مراجعة/إعادة البيانات أو الطلب؛ لا تشترط أن يقوله في موضع منفصل. لا تحتسب كلام العميل نفسه أو الاسم غير الواضح.
+- **s2_6 (من 0 إلى 5)**: هل أظهر الرغبة في المساعدة وفهم طلب العميل؟
+- **s2_7 (من 0 إلى 5)**: هل تجنب الرتابة والملل؟
+- **s2_8 (من 0 إلى 5)**: لو عمل Hold أو تحويل، هل استأذن؟ ولو مفيش Hold أصلاً في المكالمة ياخد الدرجة كاملة.
+- **s2_9 (من 0 إلى 5)**: هل استمع للعميل بدقة بدون مقاطعة مزعجة؟
+- **s3_1 (من 0 إلى 5)** و **s3_2 (من 0 إلى 5)**: مدة المكالمة ${duration} ثانية (المثالي 90 - 120 ثانية). هل أخذ البيانات والطلب بسرعة مناسبة وثابتة؟
+- **s5_1 (من 0 إلى 20)**: مدى معرفته بالمنيو والأسعار والعروض (20 لو ملم تماماً).
+- **bonus_suggestion (من 0 إلى 12)**: بونص التميز في الخدمة.
+
+اكتب كل الأسباب والملخص **باللهجة المصرية** مع ذكر الجملة الحرفية من المكالمة كدليل.
+
+رجّع النتيجة بصيغة JSON فقط بدون أي نص خارجي:
+{
+  "transcript": "الموظف: ...\\nالعميل: ...",
+  "summary": "ملخص دقيق للمكالمة في سطرين باللهجة المصرية",
+  "bonus_suggestion": 12,
+  "bonus_reason": "سبب درجة التميز بالمصري",
+  "s1_1": { "score": 5, "reason": "..." },
+  "s1_2": { "score": 10, "reason": "..." },
+  "s1_3": { "score": 5, "reason": "..." },
+  "s1_4": { "score": 10, "reason": "..." },
+  "s1_5": { "score": 10, "reason": "..." },
+  "s1_6": { "score": 10, "reason": "..." },
+  "s1_7": { "score": 10, "reason": "..." },
+  "s1_8": { "score": 10, "reason": "..." },
+  "s1_9": { "score": 5, "reason": "..." },
+  "s2_1": { "score": 5, "reason": "..." },
+  "s2_2": { "score": 5, "reason": "..." },
+  "s2_3": { "score": 5, "reason": "..." },
+  "s2_4": { "score": 5, "reason": "..." },
+  "s2_5": { "score": 5, "reason": "..." },
+  "s2_6": { "score": 5, "reason": "..." },
+  "s2_7": { "score": 5, "reason": "..." },
+  "s2_8": { "score": 5, "reason": "..." },
+  "s2_9": { "score": 5, "reason": "..." },
+  "s3_1": { "score": 5, "reason": "..." },
+  "s3_2": { "score": 5, "reason": "..." },
+  "s5_1": { "score": 20, "reason": "..." }
+}
+`;
+    }
+
+    function renderEmployeesDirectory() {
+      const q = (document.getElementById("empSearchInput").value || "").trim().toLowerCase();
+      const grid = document.getElementById("empDirectoryGrid");
+      grid.innerHTML = "";
+
+      const filtered = db.employees.filter(e =>
+        e.name.toLowerCase().includes(q) || (e.empCode || "").toLowerCase().includes(q) || (e.shift || "").toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="color:#94a3b8; grid-column:1/-1; text-align:center; padding:30px;">مفيش موظفين مطابقين للبحث. اضغط "إضافة موظف جديد" لبدء الملفات.</div>`;
+        return;
+      }
+
+      filtered.forEach(emp => {
+        const empSheets = db.sheets.filter(s => s.employeeId === emp.id && s.calls.some(c => c.evaluated));
+        let avgPct = 0, totalCalls = 0, totalCrit = 0;
+        if (empSheets.length > 0) {
+          let sumPct = 0;
+          empSheets.forEach(sh => {
+            const m = calcSheetMetrics(sh);
+            sumPct += m.percent; totalCalls += m.evaluatedCount; totalCrit += m.criticalFails;
+          });
+          avgPct = Math.round(sumPct / empSheets.length);
+        }
+
+        const card = document.createElement("div");
+        card.className = "emp-card";
+        card.innerHTML = `
+          <div class="emp-card-name">👤 ${escapeHtml(emp.name)}</div>
+          <div class="emp-card-meta">الكود: <strong>${escapeHtml(emp.empCode || "-")}</strong> • الوردية: <strong>${escapeHtml(emp.shift || "-")}</strong><br/>التليفون: ${escapeHtml(emp.phone || "-")}</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="pill pill-cyan">📋 ${empSheets.length} شيت (${totalCalls} مكالمة)</span>
+            <span class="pill ${avgPct >= 85 ? "pill-green" : "pill-red"}">⭐ المتوسط: ${avgPct}%</span>
+            ${totalCrit > 0 ? `<span class="pill pill-red">⚠️ ${totalCrit} Killer</span>` : ""}
+          </div>
+        `;
+        card.addEventListener("click", () => openEmployeeProfile(emp.id));
+        grid.appendChild(card);
+      });
+    }
+
+    function openEmployeeProfile(empId) {
+      state.profileEmpId = empId;
+      const emp = db.employees.find(e => e.id === empId);
+      if (!emp) return;
+
+      document.getElementById("empDirectoryView").classList.add("hidden");
+      document.getElementById("empProfileView").classList.remove("hidden");
+
+      document.getElementById("profileEmpName").textContent = `ملف الموظف: ${emp.name}`;
+      document.getElementById("profileEmpDetails").textContent = `الرقم الوظيفي: ${emp.empCode || "-"} | وردية العمل: ${emp.shift || "-"} | التليفون: ${emp.phone || "-"}`;
+
+      const empSheets = db.sheets.filter(s => s.employeeId === empId && s.calls.some(c => c.evaluated));
+      const monthsSet = [...new Set(empSheets.map(s => s.month))].sort().reverse();
+      const monthFilter = document.getElementById("profileMonthFilter");
+      const prevSelected = monthFilter.value;
+      monthFilter.innerHTML = `<option value="all">كل الشهور (${empSheets.length} شيت)</option>` + monthsSet.map(m => `<option value="${m}">${formatMonthAr(m)} (${m})</option>`).join("");
+      if (monthsSet.includes(prevSelected)) monthFilter.value = prevSelected;
+
+      let totalCalls = 0, sumScore = 0, sumCrit = 0;
+      empSheets.forEach(sh => {
+        const m = calcSheetMetrics(sh);
+        totalCalls += m.evaluatedCount; sumScore += m.totalScore; sumCrit += m.criticalFails;
+      });
+      const avgScore = empSheets.length ? round1(sumScore / empSheets.length) : 0;
+      const avgPct = empSheets.length ? Math.round((avgScore / GRAND_MAX) * 100) : 0;
+
+      document.getElementById("profileKpis").innerHTML = `
+        <div class="kpi-box"><span class="kpi-label">إجمالي الشيتات المحفوظة</span><strong class="kpi-value">${empSheets.length}</strong></div>
+        <div class="kpi-box"><span class="kpi-label">إجمالي المكالمات المقيمة</span><strong class="kpi-value" style="color:#22d3ee;">${totalCalls}</strong></div>
+        <div class="kpi-box"><span class="kpi-label">المتوسط العام للدرجة</span><strong class="kpi-value">${avgScore} / ${GRAND_MAX} (${avgPct}%)</strong></div>
+        <div class="kpi-box"><span class="kpi-label">إجمالي أخطاء الـ Critical</span><strong class="kpi-value" style="color:${sumCrit > 0 ? "#f87171" : "#34d399"};">${sumCrit}</strong></div>
+      `;
+
+      renderProfileSheetsTable();
+    }
+
+    function renderProfileSheetsTable() {
+      const empId = state.profileEmpId;
+      const selectedMonth = document.getElementById("profileMonthFilter").value;
+      const exportMonthBtn = document.getElementById("exportMonthlyReportBtn");
+      const monthlyBanner = document.getElementById("monthlySummaryBanner");
+
+      let sheets = db.sheets
+        .filter(s => s.employeeId === empId && s.calls.some(c => c.evaluated))
+        .sort((a, b) => a.month !== b.month ? b.month.localeCompare(a.month) : WEEKS_LIST.indexOf(a.week) - WEEKS_LIST.indexOf(b.week));
+
+      if (selectedMonth !== "all") {
+        sheets = sheets.filter(s => s.month === selectedMonth);
+        exportMonthBtn.classList.remove("hidden");
+        if (sheets.length > 0) {
+          let mScore = 0, mCalls = 0, mCrit = 0;
+          sheets.forEach(sh => { const m = calcSheetMetrics(sh); mScore += m.totalScore; mCalls += m.evaluatedCount; mCrit += m.criticalFails; });
+          const mAvg = round1(mScore / sheets.length);
+          const mPct = Math.round((mAvg / GRAND_MAX) * 100);
+          monthlyBanner.innerHTML = `<strong>📊 ملخص ${formatMonthAr(selectedMonth)}:</strong> عدد الأسابيع المقيمة: <strong>${sheets.length}</strong> | إجمالي المكالمات: <strong>${mCalls}</strong> | متوسط الشهر: <strong style="color:#34d399;">${mAvg} / ${GRAND_MAX} (${mPct}%)</strong> | أخطاء Critical: <strong style="color:${mCrit > 0 ? "#f87171" : "#34d399"};">${mCrit}</strong>`;
+          monthlyBanner.classList.remove("hidden");
+        } else { monthlyBanner.classList.add("hidden"); }
+      } else {
+        exportMonthBtn.classList.add("hidden");
+        monthlyBanner.classList.add("hidden");
+      }
+
+      const tbody = document.getElementById("profileSheetsTbody");
+      if (sheets.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#94a3b8; padding:24px;">لا توجد شيتات مسجلة لهذا الموظف بعد.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = "";
+      sheets.forEach(sh => {
+        const m = calcSheetMetrics(sh);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${formatMonthAr(sh.month)}</strong> <span style="color:#64748b; font-size:11px;">(${sh.month})</span></td>
+          <td>${sh.week}</td>
+          <td class="td-center"><span class="pill pill-cyan">${m.evaluatedCount} / 6</span></td>
+          <td class="td-center"><strong style="color:#34d399;">${round1(m.totalScore)}</strong></td>
+          <td class="td-center"><strong>${m.percent}%</strong></td>
+          <td class="td-center">${sh.bonusScore ?? 0} / 12</td>
+          <td class="td-center">${m.criticalFails === 0 ? '<span class="pill pill-green">سليم</span>' : `<span class="pill pill-red">${m.criticalFails} Killer</span>`}</td>
+          <td class="td-center" style="white-space:nowrap;">
+            <button type="button" class="btn btn-primary btn-sm open-sh-btn">📂 فتح</button>
+            <button type="button" class="btn btn-excel btn-sm exp-sh-btn">📊 Excel</button>
+            <button type="button" class="btn btn-danger btn-sm del-sh-btn">🗑️</button>
+          </td>
+        `;
+
+        tr.querySelector(".open-sh-btn").addEventListener("click", () => {
+          state.activeEmpId = sh.employeeId;
+          state.activeMonth = sh.month;
+          state.activeWeek = sh.week;
+          state.activeSlotIdx = 0;
+          sheetEmpSelect.value = sh.employeeId;
+          sheetMonthInput.value = sh.month;
+          sheetWeekSelect.value = sh.week;
+          switchTab("tabSheet");
+          renderActiveSheet();
+        });
+        tr.querySelector(".exp-sh-btn").addEventListener("click", () => exportSheetToExcel(sh));
+        tr.querySelector(".del-sh-btn").addEventListener("click", () => {
+          if (confirm(`هل أنت متأكد من حذف شيت (${sh.week} - ${sh.month})؟`)) {
+            db.sheets = db.sheets.filter(x => x.id !== sh.id);
+            saveDB();
+            openEmployeeProfile(empId);
+          }
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportSheetToExcel(sheet) {
+      if (!sheet) return;
+      const emp = db.employees.find(e => e.id === sheet.employeeId) || { name: "غير محدد", empCode: "-", shift: "-", phone: "-" };
+      const m = calcSheetMetrics(sheet);
+      const company = db.settings.companyName || "ELSHAMAA QA AI";
+
+      let html = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="UTF-8"><style>
+        body { font-family: Tahoma, Arial; direction: rtl; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
+        th, td { border: 1px solid #334155; padding: 6px 8px; text-align: center; font-size: 12px; }
+        .text-right { text-align: right; }
+        .title-bar { background: #0f766e; color: #ffffff; font-size: 16px; font-weight: bold; }
+        .sub-hdr { background: #1e293b; color: #ffffff; font-weight: bold; }
+        .sec-hdr { background: #0d9488; color: #ffffff; font-weight: bold; text-align: right; font-size: 13px; }
+        .pass { background: #dcfce7; color: #166534; font-weight: bold; }
+        .fail { background: #fee2e2; color: #991b1b; font-weight: bold; }
+        .total-row { background: #c7d2fe; font-weight: bold; font-size: 13px; }
+        .notes-hdr { background: #0f766e; color: #ffffff; font-weight: bold; text-align: center; }
+        .note-line { text-align: right; border-bottom: 1px solid #ef4444; background: #ffffff; }
+      </style></head><body dir="rtl">
+        <table>
+          <tr><td colspan="9" class="title-bar">${escapeHtml(company)} — نموذج تقييم متلقي الطلبات (Agent Monitoring Form)</td></tr>
+          <tr>
+            <td class="sub-hdr">اسم الموظف</td><td colspan="2"><strong>${escapeHtml(emp.name)}</strong></td>
+            <td class="sub-hdr">الرقم الوظيفي</td><td>${escapeHtml(emp.empCode || "-")}</td>
+            <td class="sub-hdr">الوردية</td><td>${escapeHtml(emp.shift || "-")}</td>
+            <td class="sub-hdr">الفترة</td><td>${sheet.month} | ${sheet.week}</td>
+          </tr>
+          <tr>
+            <td class="sub-hdr">رقم التليفون</td><td colspan="2">${escapeHtml(emp.phone || "-")}</td>
+            <td class="sub-hdr">المكالمات المقيمة</td><td>${m.evaluatedCount} / 6</td>
+            <td class="sub-hdr">الدرجة الكلية</td><td><strong>${round1(m.totalScore)} / ${GRAND_MAX}</strong></td>
+            <td class="sub-hdr">النسبة المئوية</td><td><strong>${m.percent}%</strong></td>
+          </tr>
+        </table>
+        <table>
+          <tr class="sub-hdr"><th>القسم</th><th colspan="4">اسم القسم</th><th>الدرجة المقررة</th><th colspan="2">الدرجة الفعلية</th><th>النسبة %</th></tr>
+          <tr><td>الأول</td><td colspan="4" class="text-right">خطوات أخذ الطلب</td><td>75</td><td colspan="2">${round1(m.secActual.sec1)}</td><td>${m.evaluatedCount ? Math.round((m.secActual.sec1/75)*100) : 0}%</td></tr>
+          <tr><td>الثاني</td><td colspan="4" class="text-right">خدمة العملاء</td><td>45</td><td colspan="2">${round1(m.secActual.sec2)}</td><td>${m.evaluatedCount ? Math.round((m.secActual.sec2/45)*100) : 0}%</td></tr>
+          <tr><td>الثالث</td><td colspan="4" class="text-right">السرعة</td><td>10</td><td colspan="2">${round1(m.secActual.sec3)}</td><td>${m.evaluatedCount ? Math.round((m.secActual.sec3/10)*100) : 0}%</td></tr>
+          <tr><td>الرابع</td><td colspan="4" class="text-right">التميز في الخدمة (بونص)</td><td>12</td><td colspan="2">${m.evaluatedCount ? (sheet.bonusScore ?? 0) : 0}</td><td>${m.evaluatedCount ? Math.round(((sheet.bonusScore ?? 0)/12)*100) : 0}%</td></tr>
+          <tr><td>الخامس</td><td colspan="4" class="text-right">المعرفة بالمعلومات والمنتجات</td><td>20</td><td colspan="2">${round1(m.secActual.sec5)}</td><td>${m.evaluatedCount ? Math.round((m.secActual.sec5/20)*100) : 0}%</td></tr>
+          <tr class="total-row"><td colspan="5">الإجمالي الكلي</td><td>${GRAND_MAX}</td><td colspan="2">${round1(m.totalScore)}</td><td>${m.percent}%</td></tr>
+        </table>`;
+
+      CALL_SECTIONS.forEach(sec => {
+        html += `<table><tr><td colspan="9" class="sec-hdr">القسم ${sec.short} / ${sec.title}</td></tr>
+        <tr class="sub-hdr"><th>البند</th><th>النهائي</th><th>الفعلي</th><th>مكالمة 1</th><th>مكالمة 2</th><th>مكالمة 3</th><th>مكالمة 4</th><th>مكالمة 5</th><th>مكالمة 6</th></tr>`;
+        sec.items.forEach(it => {
+          const avg = m.evaluatedCount ? round1(m.itemAverages[it.id] || 0) : "-";
+          html += `<tr><td class="text-right">${escapeHtml(it.text)}${it.critical ? " [CRITICAL]" : ""}</td><td>${it.max}</td><td><strong>${avg}</strong></td>`;
+          for (let i = 0; i < 6; i++) {
+            const c = sheet.calls[i];
+            if (c.evaluated && c.scores[it.id] !== undefined) {
+              const v = Number(c.scores[it.id]);
+              html += `<td class="${v > 0 ? "pass" : "fail"}">${v}</td>`;
+            } else { html += `<td>-</td>`; }
+          }
+          html += `</tr>`;
+        });
+        html += `<tr class="total-row"><td>الإجمالي</td><td>${sec.maxTotal}</td><td>${round1(m.secActual[sec.id])}</td><td colspan="6"></td></tr>`;
+
+        html += `<tr><td colspan="9" class="notes-hdr">ملاحظات القسم ${sec.short}</td></tr>`;
+        CALL_NAMES.forEach((cName, idx) => {
+          const cObj = sheet.calls[idx];
+          const noteVal = (cObj.sectionNotes && cObj.sectionNotes[sec.id]) ? cObj.sectionNotes[sec.id] : "";
+          html += `<tr><td style="color:${CALL_HEX[idx]}; font-weight:bold;">${cName} :</td><td colspan="8" class="note-line">${escapeHtml(noteVal)}</td></tr>`;
+        });
+        html += `</table>`;
+      });
+
+      html += `<table><tr><td colspan="9" class="sec-hdr">القسم الرابع / التميز في الخدمة (بونص): ${sheet.bonusScore ?? 0} / 12 — ${escapeHtml(sheet.bonusNote || "")}</td></tr>
+      <tr><td colspan="9" class="sec-hdr">ملخص المكالمات العام وتوقيعات الاعتماد</td></tr>
+      <tr class="sub-hdr"><th>المكالمة</th><th>رقم المكالمة</th><th>الدرجة</th><th colspan="6">الملخص والملاحظة العامة</th></tr>`;
+
+      sheet.calls.forEach((c, idx) => {
+        const sInfo = m.callSummaries[idx];
+        const noteText = [c.summary ? `ملخص AI: ${c.summary}` : "", c.supervisorNote ? `ملاحظة المراجع: ${c.supervisorNote}` : ""].filter(Boolean).join(" | ");
+        html += `<tr><td style="color:${CALL_HEX[idx]}; font-weight:bold;">${CALL_NAMES[idx]}</td><td>${escapeHtml(c.callId || "-")}</td><td>${sInfo.evaluated ? `${sInfo.score}/150` : "-"}</td><td colspan="6" class="text-right">${escapeHtml(noteText || "-")}</td></tr>`;
+      });
+
+      html += `</table></body></html>`;
+      downloadBlob("\uFEFF" + html, "application/vnd.ms-excel;charset=utf-8", `QA_Sheet_${emp.name}_${sheet.month}_${sheet.week}.xls`);
+    }
+
+    function exportMonthlyReportExcel(empId, month) {
+      const emp = db.employees.find(e => e.id === empId);
+      const sheets = db.sheets.filter(s => s.employeeId === empId && s.month === month && s.calls.some(c => c.evaluated))
+        .sort((a, b) => WEEKS_LIST.indexOf(a.week) - WEEKS_LIST.indexOf(b.week));
+      if (!emp || sheets.length === 0) return;
+
+      let totalAvg = 0, rowsHtml = "";
+      sheets.forEach(sh => {
+        const m = calcSheetMetrics(sh);
+        totalAvg += m.totalScore;
+        rowsHtml += `<tr><td>${sh.week}</td><td>${m.evaluatedCount} / 6</td><td>${round1(m.secActual.sec1)} / 75</td><td>${round1(m.secActual.sec2)} / 45</td><td>${round1(m.secActual.sec3)} / 10</td><td>${sh.bonusScore ?? 0} / 12</td><td>${round1(m.secActual.sec5)} / 20</td><td><strong>${round1(m.totalScore)} / ${GRAND_MAX}</strong></td><td><strong>${m.percent}%</strong></td><td>${m.criticalFails}</td></tr>`;
+      });
+
+      const monthAvg = round1(totalAvg / sheets.length);
+      const monthPct = Math.round((monthAvg / GRAND_MAX) * 100);
+      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>body{font-family:Tahoma,Arial;direction:rtl;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #334155;padding:8px;text-align:center;font-size:12px;}.hdr{background:#0f766e;color:#fff;font-weight:bold;font-size:15px;}.sub{background:#1e293b;color:#fff;font-weight:bold;}</style></head><body dir="rtl"><table><tr><td colspan="10" class="hdr">التقرير الشهري الشامل للموظف: ${escapeHtml(emp.name)} — شهر ${formatMonthAr(month)} (${month})</td></tr><tr class="sub"><th>الأسبوع</th><th>المكالمات</th><th>خطوات الطلب (75)</th><th>خدمة العملاء (45)</th><th>السرعة (10)</th><th>بونص التميز (12)</th><th>المعرفة (20)</th><th>الإجمالي (162)</th><th>النسبة %</th><th>أخطاء Critical</th></tr>${rowsHtml}<tr style="background:#dcfce7;font-weight:bold;"><td colspan="7">متوسط الشهر بالكامل (${sheets.length} أسابيع)</td><td>${monthAvg} / ${GRAND_MAX}</td><td>${monthPct}%</td><td>-</td></tr></table></body></html>`;
+      downloadBlob("\uFEFF" + html, "application/vnd.ms-excel;charset=utf-8", `Monthly_Report_${emp.name}_${month}.xls`);
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".nav-tab").forEach(tab => tab.addEventListener("click", () => switchTab(tab.dataset.tab)));
+
+      sheetEmpSelect.addEventListener("change", (e) => { state.activeEmpId = e.target.value; state.activeSlotIdx = 0; renderActiveSheet(); });
+      sheetMonthInput.addEventListener("change", (e) => { state.activeMonth = e.target.value || currentMonthStr; state.activeSlotIdx = 0; renderActiveSheet(); });
+      sheetWeekSelect.addEventListener("change", (e) => { state.activeWeek = e.target.value; state.activeSlotIdx = 0; renderActiveSheet(); });
+      slotCallIdInput.addEventListener("input", (e) => { const sh = getCurrentSheet(); if (sh) { sh.calls[state.activeSlotIdx].callId = e.target.value; saveDB(); } });
+
+      ["dragenter", "dragover"].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add("dragover"); }));
+      ["dragleave"].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove("dragover"); }));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleAudioFile(e.dataTransfer.files[0]);
+      });
+      audioFileInput.addEventListener("change", (e) => handleAudioFile(e.target.files[0]));
+
+      analyzeBtn.addEventListener("click", analyzeCurrentAudio);
+      stopBtn.addEventListener("click", () => {
+        state.userCancelled = true;
+        if (state.activeController) state.activeController.abort();
+        stopTimer();
+        stopBtn.classList.add("hidden");
+        analyzeBtn.disabled = false;
+        showStatus("تم إيقاف التحليل بناءً على طلبك.", "error");
+      });
+
+      clearSlotBtn.addEventListener("click", () => {
+        const sh = getCurrentSheet();
+        if (!sh) return;
+        if (confirm(`مسح بيانات (${CALL_NAMES[state.activeSlotIdx]}) من الشيت الحالي؟`)) {
+          sh.calls[state.activeSlotIdx] = createEmptyCallSlot();
+          saveDB();
+          renderActiveSheet();
+        }
+      });
+
+      document.getElementById("exportExcelBtn").addEventListener("click", () => exportSheetToExcel(getCurrentSheet()));
+      document.getElementById("printSheetBtn").addEventListener("click", () => window.print());
+      document.getElementById("openEmpProfileFromSheetBtn").addEventListener("click", () => {
+        if (!state.activeEmpId) return;
+        switchTab("tabEmployees");
+        openEmployeeProfile(state.activeEmpId);
+      });
+
+      document.getElementById("empSearchInput").addEventListener("input", renderEmployeesDirectory);
+      document.getElementById("backToDirectoryBtn").addEventListener("click", () => {
+        document.getElementById("empProfileView").classList.add("hidden");
+        document.getElementById("empDirectoryView").classList.remove("hidden");
+        renderEmployeesDirectory();
+      });
+      document.getElementById("profileMonthFilter").addEventListener("change", renderProfileSheetsTable);
+      document.getElementById("exportMonthlyReportBtn").addEventListener("click", () => {
+        const m = document.getElementById("profileMonthFilter").value;
+        if (state.profileEmpId && m !== "all") exportMonthlyReportExcel(state.profileEmpId, m);
+      });
+      document.getElementById("newSheetForEmpBtn").addEventListener("click", () => {
+        if (!state.profileEmpId) return;
+        state.activeEmpId = state.profileEmpId;
+        sheetEmpSelect.value = state.profileEmpId;
+        switchTab("tabSheet");
+        renderActiveSheet();
+      });
+      document.getElementById("deleteProfileEmpBtn").addEventListener("click", () => {
+        const emp = db.employees.find(e => e.id === state.profileEmpId);
+        if (!emp) return;
+        if (confirm(`هل أنت متأكد من حذف ملف الموظف (${emp.name}) وكل شيتاته التاريخية نهائياً؟`)) {
+          db.employees = db.employees.filter(e => e.id !== emp.id);
+          db.sheets = db.sheets.filter(s => s.employeeId !== emp.id);
+          saveDB();
+          populateEmployeeDropdown();
+          document.getElementById("empProfileView").classList.add("hidden");
+          document.getElementById("empDirectoryView").classList.remove("hidden");
+          renderEmployeesDirectory();
+          renderActiveSheet();
+        }
+      });
+
+      document.getElementById("quickAddEmpBtn").addEventListener("click", () => openEmpModal(null));
+      document.getElementById("addEmpModalBtn").addEventListener("click", () => openEmpModal(null));
+      document.getElementById("editProfileEmpBtn").addEventListener("click", () => openEmpModal(state.profileEmpId));
+      document.getElementById("closeEmpModalBtn").addEventListener("click", () => document.getElementById("empModal").classList.add("hidden"));
+
+      document.getElementById("saveEmpModalBtn").addEventListener("click", () => {
+        const name = document.getElementById("modalEmpName").value.trim();
+        if (!name) return alert("اكتب اسم الموظف.");
+        const empCode = document.getElementById("modalEmpCode").value.trim();
+        const shift = document.getElementById("modalEmpShift").value.trim();
+        const phone = document.getElementById("modalEmpPhone").value.trim();
+
+        if (state.editingEmpId) {
+          const emp = db.employees.find(e => e.id === state.editingEmpId);
+          if (emp) { emp.name = name; emp.empCode = empCode; emp.shift = shift; emp.phone = phone; }
+        } else {
+          const newEmp = { id: "emp_" + Date.now(), name, empCode, shift, phone, createdAt: new Date().toISOString() };
+          db.employees.push(newEmp);
+          state.activeEmpId = newEmp.id;
+        }
+        saveDB();
+        populateEmployeeDropdown();
+        document.getElementById("empModal").classList.add("hidden");
+        renderActiveSheet();
+        renderEmployeesDirectory();
+        if (state.profileEmpId && state.editingEmpId === state.profileEmpId) openEmployeeProfile(state.profileEmpId);
+      });
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        db.settings.companyName = document.getElementById("companyNameInput").value.trim() || "ELSHAMAA QA AI";
+        saveDB();
+        document.getElementById("headerBrandTitle").textContent = db.settings.companyName;
+        alert("تم حفظ الإعدادات بنجاح!");
+      });
+
+      document.getElementById("exportBackupBtn").addEventListener("click", () => {
+        downloadBlob(JSON.stringify(db, null, 2), "application/json", `ELSHAMAA_QA_Backup_${new Date().toISOString().slice(0, 10)}.json`);
+      });
+
+      document.getElementById("importBackupInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed.employees) || !Array.isArray(parsed.sheets)) throw new Error("ملف غير صالح");
+            db = parsed;
+            saveDB();
+            init();
+            alert("تم استرجاع النسخة الاحتياطية بنجاح!");
+          } catch (err) { alert("فشل استرجاع الملف: " + err.message); }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    function switchTab(tabId) {
+      ["tabSheet", "tabEmployees", "tabSettings"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== tabId));
+      document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
+      if (tabId === "tabEmployees") {
+        document.getElementById("empProfileView").classList.add("hidden");
+        document.getElementById("empDirectoryView").classList.remove("hidden");
+        renderEmployeesDirectory();
+      }
+    }
+
+    function openEmpModal(empId) {
+      state.editingEmpId = empId;
+      const emp = empId ? db.employees.find(e => e.id === empId) : null;
+      document.getElementById("empModalTitle").textContent = emp ? "✏️ تعديل بيانات الموظف" : "➕ إضافة موظف جديد";
+      document.getElementById("modalEmpName").value = emp?.name || "";
+      document.getElementById("modalEmpCode").value = emp?.empCode || "";
+      document.getElementById("modalEmpShift").value = emp?.shift || "";
+      document.getElementById("modalEmpPhone").value = emp?.phone || "";
+      document.getElementById("empModal").classList.remove("hidden");
+    }
+
+    function getValidAudioMimeType(file) {
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      const map = { mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4", ogg: "audio/ogg", aac: "audio/aac", flac: "audio/flac", webm: "audio/webm", opus: "audio/opus" };
+      if (map[ext]) return map[ext];
+      if (file.type && file.type.startsWith("audio/")) return file.type;
+      return "audio/mpeg";
+    }
+
+    function startTimerStatus(baseText) {
+      stopTimer();
+      let sec = 0;
+      showStatus(`${baseText}... (0 ث)`, "loading", true);
+      state.timerInterval = setInterval(() => { sec++; showStatus(`${baseText}... (${sec} ث من أصل 60 ث)`, "loading", true); }, 1000);
+    }
+
+    function stopTimer() { if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; } }
+
+    function showStatus(msg, type, withSpinner = false) {
+      statusMsg.innerHTML = withSpinner ? `<span class="spinner"></span><span>${msg}</span>` : `<span>${msg}</span>`;
+      statusMsg.className = `status ${type}`;
+      statusMsg.classList.remove("hidden");
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function downloadBlob(content, mime, filename) {
+      const blob = new Blob([content], { type: mime });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function round1(num) { return Math.round((Number(num) + Number.EPSILON) * 10) / 10; }
+
+    function formatMonthAr(ym) {
+      if (!ym || !ym.includes("-")) return ym || "";
+      const [y, m] = ym.split("-");
+      const months = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+      return `${months[Number(m) - 1] || m} ${y}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    function initializeAdminKeyGate() {
+      const passwordModal = document.getElementById("adminPasswordModal");
+      const passwordForm = document.getElementById("adminPasswordForm");
+      const passwordInput = document.getElementById("adminPasswordInput");
+      const passwordTitle = document.getElementById("adminPasswordTitle");
+      const passwordDescription = document.getElementById("adminPasswordDescription");
+      const passwordStatus = document.getElementById("adminPasswordStatus");
+      const confirmButton = document.getElementById("confirmAdminPasswordBtn");
+      const keyInputs = [apiKeyInput, document.getElementById("settingsApiKeyInput")];
+      let pendingKeyInput = null;
+      let adminPassword = "";
+      let skipBlurSaveFor = null;
+
+      function showPasswordError(message) {
+        passwordStatus.textContent = message;
+        passwordStatus.classList.remove("hidden");
+      }
+
+      async function postFunction(name, body) {
+        let response;
+        try {
+          response = await fetch(`${GEMINI_FUNCTION_BASE}/${name}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          });
+        } catch (error) {
+          throw new Error("تعذر الاتصال بخادم Firebase Functions. تأكد من نشره واتصال الإنترنت.");
+        }
+
+        let result;
+        try {
+          result = await response.json();
+        } catch (error) {
+          throw new Error(`رد الخادم غير صالح (HTTP ${response.status}).`);
+        }
+        if (!response.ok) throw new Error(result.error?.message || `فشل الطلب (HTTP ${response.status}).`);
+        return result;
+      }
+
+      function setKeyStatus(input, message, type) {
+        const statusId = input.id === "apiKeyInput" ? "apiKeyStatus" : "settingsApiKeyStatus";
+        const status = document.getElementById(statusId);
+        status.textContent = message;
+        status.className = `status ${type}`;
+      }
+
+      function closePasswordModal() {
+        passwordModal.classList.add("hidden");
+        passwordInput.value = "";
+        passwordStatus.textContent = "";
+        passwordStatus.classList.add("hidden");
+        pendingKeyInput = null;
+      }
+
+      function unlockPendingKeyInput() {
+        const input = pendingKeyInput;
+        closePasswordModal();
+        if (!input) return;
+        input.readOnly = false;
+        input.focus();
+      }
+
+      function requestKeyEdit(input) {
+        if (!input.readOnly || !passwordModal.classList.contains("hidden")) return;
+        pendingKeyInput = input;
+        skipBlurSaveFor = input;
+        input.blur();
+        passwordTitle.textContent = "تأكيد كلمة مرور الإدارة";
+        passwordDescription.textContent = "اكتب كلمة مرور الإدارة للسماح بتعديل مفتاح Gemini المشترك.";
+        passwordInput.autocomplete = "current-password";
+        confirmButton.textContent = "فتح تعديل المفتاح";
+        passwordModal.classList.remove("hidden");
+        passwordInput.focus();
+      }
+
+      async function saveSharedGeminiKey(input) {
+        const apiKey = input.value.trim();
+        if (!apiKey) return;
+        if (!adminPassword) {
+          setKeyStatus(input, "يلزم التحقق من كلمة مرور الإدارة قبل حفظ المفتاح.", "error");
+          return;
+        }
+
+        setKeyStatus(input, "جاري حفظ المفتاح المشترك على الخادم...", "loading");
+        try {
+          await postFunction("saveGeminiKey", { password: adminPassword, apiKey });
+          delete db.settings.apiKey;
+          saveDB();
+          let oldLocalKeyRemoved = true;
+          try {
+            window.localStorage.removeItem("elshamaa_gemini_key");
+          } catch (error) {
+            console.error("Could not remove the old local Gemini key:", error);
+            oldLocalKeyRemoved = false;
+          }
+          keyInputs.forEach(keyInput => { keyInput.value = ""; });
+          adminPassword = "";
+          setKeyStatus(
+            input,
+            oldLocalKeyRemoved
+              ? "تم حفظ المفتاح المشترك على الخادم؛ يقدر الفريق يستخدمه من الرابط."
+              : "تم حفظ المفتاح على الخادم، لكن تعذر حذف النسخة القديمة من هذا المتصفح.",
+            oldLocalKeyRemoved ? "success" : "error"
+          );
+        } catch (error) {
+          setKeyStatus(input, error.message, "error");
+          if (/كلمة مرور الإدارة غير صحيحة/.test(error.message)) adminPassword = "";
+        }
+      }
+
+      keyInputs.forEach(input => {
+        input.readOnly = true;
+        input.addEventListener("focus", () => requestKeyEdit(input));
+        input.addEventListener("blur", () => {
+          input.readOnly = true;
+          if (skipBlurSaveFor === input) {
+            skipBlurSaveFor = null;
+            return;
+          }
+          saveSharedGeminiKey(input);
+        });
+      });
+
+      passwordForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        passwordStatus.classList.add("hidden");
+        confirmButton.disabled = true;
+        try {
+          const password = passwordInput.value;
+          await postFunction("verifyAdminPassword", { password });
+          adminPassword = password;
+          unlockPendingKeyInput();
+        } catch (error) {
+          showPasswordError(error.message || "تعذر التحقق من كلمة المرور.");
+        } finally {
+          confirmButton.disabled = false;
+        }
+      });
+
+      document.getElementById("cancelAdminPasswordBtn").addEventListener("click", closePasswordModal);
+      passwordModal.addEventListener("click", event => {
+        if (event.target === passwordModal) closePasswordModal();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
